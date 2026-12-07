@@ -98,7 +98,7 @@ So our driving question: how should high schools adopt AI tools so that students
 
 **[CLICK → Slide 5: two cards]**
 
-What did we find? On the left: when we audited Gradescope, it assumed a student who can see the screen and writes in English, with no real alternative for anyone else. On the right: tools like Code.org and Khanmigo are being adopted in classrooms at scale. *[CODE.ORG DETAIL] [KHANMIGO DETAIL]: one short sentence each from our Lab 9 narrative, or cut the brackets.*
+What did we find? On the left: when we audited Gradescope, it assumed a student who can see the screen and writes in English, with no real alternative for anyone else. On the right: who that "default" leaves out. Maria needs Spanish and accurate captions. Daniel needs every button and image to have a name. Those are the two students our prototype follows.
 
 But we wanted to see it ourselves, on real class material.
 
@@ -106,7 +106,7 @@ But we wanted to see it ourselves, on real class material.
 
 Ibraheem read a ninth-grade photosynthesis passage out loud into YouTube's auto-captions. On the slide are two black caption bars. **[PAUSE]** "Chlorophyll" became "chloro fill." **[PAUSE]** "Stomata" became "stoma ta." Those are the two words most likely to be on Maria's test.
 
-Then we put the same passage into Google Translate. The Spanish was understandable, but in two places it swapped the biology term for an everyday word. *[Read the two changed terms from the real output on the slide.]*
+Then we put the same passage into Google Translate. The Spanish was understandable, but in two places it swapped the biology term for an everyday word. You'll see those caption errors again in a minute, in our prototype.
 
 **[CLICK → Slide 7: one quote and four counts]**
 
@@ -234,7 +234,7 @@ Spoken words (not counting stage directions): **about 1,110.** At 140 words per 
 
 If you're still running long, cut in this order:
 
-1. Slide 5's right-hand card (Code.org and Khanmigo): about 10 seconds.
+1. Slide 5's right-hand card (Maria and Daniel): about 10 seconds.
 2. On slide 7, drop the sentence about schools teaching accessibility features: about 6 seconds.
 3. "Maria can choose an answer, type it in either language, say it, or label the diagram" (keep the click, skip the sentence): about 5 seconds.
 4. "The same check helps students like Sofia, Jordan, and Eli...": about 7 seconds.
@@ -270,8 +270,8 @@ The slide deck has four backup slides (B1–B4) after the main deck. Press **B**
 | 2 | **Maria isn't behind. The tool is.** | Full orange background, white text. No image. |
 | 3 | **Schools check for access after the tool is already in the room.** 1 District adopts an AI tool → 2 It rolls out to every classroom → 3 It fails Maria → 4 A teacher patches it by hand. *Missing: an access check before step 1.* | Four boxes in a row; box 3 red, box 4 yellow. Alt: "Timeline: district adopts a tool, it rolls out, it fails Maria, a teacher patches it by hand." |
 | 4 | **Daniel is blind and uses a screen reader.** If a tool isn't built for screen readers, he can't even find the question. Card: **An education debt, not a student deficit.** (Ladson-Billings, 2006). **Our question:** How should high schools adopt AI tools so that English learners and students with IEP or 504 accommodations get the same access as everyone else, from day one? | Text card. No image. |
-| 5 | **The "default" student can see, hears fine, and reads English fluently.** Card 1: Our Gradescope audit: the tool assumed a sighted, English-writing, "average" student, and offered no real alternative. Card 2: AI tools are being adopted at scale. Code.org: [CODE.ORG DETAIL]. Khanmigo: [KHANMIGO DETAIL]. | Two text cards. |
-| 6 | **YouTube auto-captions:** "…a green pigment called **chloro fill**." "…tiny openings called **stoma ta**." Should be: chlorophyll and stomata. **Google Translate (English → Spanish):** understandable, but swapped the biology term for an everyday word in two places. [PASTE REAL GOOGLE TRANSLATE OUTPUT] | Black caption bars with the errors highlighted yellow. Alt: "Caption bars reading 'a green pigment called chloro fill' and 'tiny openings called stoma ta,' with the errors highlighted." Better: a still from Ibraheem's real screen recording, with the same alt text. |
+| 5 | **The "default" student can see, hears fine, and reads English fluently.** Card 1: Our Gradescope audit: the tool assumed a sighted, English-writing, "average" student, and offered no real alternative. Card 2: Who the "default" leaves out: Maria (needs Spanish and accurate captions) and Daniel (needs every button and image named), the two learners our prototype follows. | Two text cards. |
+| 6 | **YouTube auto-captions:** "…a green pigment called **chloro fill**." "…tiny openings called **stoma ta**." Should be: chlorophyll and stomata. **Google Translate (English → Spanish):** understandable, but swapped the biology term for an everyday word in two places. The caption errors are built into the prototype's "how it works today" screen. | Black caption bars with the errors highlighted yellow. Alt: "Caption bars reading 'a green pigment called chloro fill' and 'tiny openings called stoma ta,' with the errors highlighted." Better: a still from Ibraheem's real screen recording, with the same alt text. |
 | 7 | **What students told us** (our survey, 2 responses so far). "I think translation options and ability to adjust the screen." — survey respondent, asked what AI tools should improve. **2 of 2** said the language in AI tools is too complicated, and asked for translation. **2 of 2** have seen an AI tool fail to meet a student's learning needs. **2 of 2** said schools should protect students' personal information before adopting a tool. **0 of 2** think schools do enough to teach students how to use accessibility features. *A small sample, so we report counts, not percentages.* | Text only. |
 | 8 | **So we built what this should look like.** Same question. Same student. Different design. *Live demo on the laptop →* | Black background. |
 | 9 | **Design from the margins first.** The curb-cut effect: built for wheelchairs, used by everyone. (Holiday & Kwak, 2023). **Human:** the teacher who knows the student makes the final call on accommodations, not the AI. **Just:** no student has to fight for access after a tool is already in their classroom. | Curb-cut drawing. Alt: "Illustration: a sidewalk curb cut used by a wheelchair, a stroller, and a rolling suitcase." |

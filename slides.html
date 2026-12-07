@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;background:#1E1E22;font-family:var(--font);color:
 .capbar mark{background:#FFD84D;color:#111;border-radius:6px;padding:0 10px;}
 .correct{font-size:30px;color:var(--muted);margin:12px 0 30px;}
 .correct b{color:var(--ink);}
-.gt{border:4px dashed var(--heat);border-radius:18px;padding:22px 28px;background:#fff;}
+.gt{border:4px solid var(--heat);border-radius:18px;padding:22px 28px;background:#fff;}
 .gt h3{font-size:34px;margin:0 0 8px;}
 .gt .placeholder{font-size:26px;}
 .quote{font-size:56px;font-weight:700;line-height:1.2;border-left:14px solid var(--heat);padding-left:40px;}
@@ -117,6 +117,9 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
 #timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;}
 #next-title{color:var(--muted);}
 @media print{ html,body{overflow:visible;height:auto;background:#fff;} #hud,#notes-panel{display:none!important;} #viewport{position:static;display:block;} #stage{transform:none!important;width:auto;height:auto;} .slide{position:relative;display:flex!important;width:1600px;height:900px;page-break-after:always;zoom:.6;} .slide[hidden]{display:flex!important;} }
+.demo-path{list-style:none;display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:28px 0 22px;counter-reset:d;}
+.demo-path li{counter-increment:d;font-size:26px;font-weight:700;color:#fff;border:2px solid #E6E6EA;border-radius:999px;padding:8px 18px;}
+.demo-path li::before{content:counter(d) " · ";color:#FF8A5C;}
 </style>
 </head>
 <body>
@@ -211,14 +214,15 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
       <p>The tool assumed a sighted, English-writing, "average" student, and offered no real alternative for anyone else.</p>
     </div>
     <div class="card">
-      <h3>AI tools are being adopted at scale</h3>
-      <p>Code.org: <span class="placeholder" style="font-size:22px">[CODE.ORG DETAIL]</span></p>
-      <p>Khanmigo: <span class="placeholder" style="font-size:22px">[KHANMIGO DETAIL]</span></p>
+      <h3>Who the "default" leaves out</h3>
+      <p><b>Maria:</b> learning English. Needs Spanish and accurate captions.</p>
+      <p><b>Daniel:</b> blind. Needs every button and image to have a name.</p>
+      <p class="small" style="font-size:22px">The two learners our prototype follows.</p>
     </div>
   </div>
   <div class="foot"><span>The Heat · TLPL 267</span><span>5</span></div>
   <aside class="notes">
-<p><span class="spk">Speaker 2 · 1:45</span></p><p>What did we find? On the left: when we audited Gradescope, it assumed a student who can see the screen and writes in English, with no real alternative for anyone else. On the right: tools like Code.org and Khanmigo are being adopted in classrooms at scale. <span class="cue">[CODE.ORG DETAIL] [KHANMIGO DETAIL]</span></p>
+<p><span class="spk">Speaker 2 · 1:45</span></p><p>What did we find? On the left: when we audited Gradescope, it assumed a student who can see the screen and writes in English, with no real alternative for anyone else. On the right: who that "default" leaves out. Maria needs Spanish and accurate captions. Daniel needs every button and image to have a name. Those are the two students our prototype follows.</p>
 <p>But we wanted to see it ourselves, on real class material. <span class="cue">[CLICK]</span></p>
   </aside>
 </section>
@@ -232,13 +236,12 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
   <p class="correct">Should be: <b>chlorophyll</b> and <b>stomata</b>.</p>
   <div class="gt">
     <h3>Google Translate, English → Spanish: understandable, but it swapped the biology term for an everyday word in two places.</h3>
-    <span class="placeholder">[PASTE REAL GOOGLE TRANSLATE OUTPUT]</span>
-    <p class="team-note">Team: paste the test passage (in script-and-qa.md) into translate.google.com, English → Spanish. Paste the two sentences with the changed terms here and highlight the terms. Delete this note.</p>
+    <p class="small" style="font-size:24px;margin-top:8px">The caption errors are built into the "how it works today" screen of our prototype.</p>
   </div>
   <div class="foot"><span>The Heat · TLPL 267</span><span>6</span></div>
   <aside class="notes">
 <p><span class="spk">Speaker 2 · 2:05</span></p><p>Ibraheem read a ninth-grade photosynthesis passage out loud into YouTube's auto-captions. On the slide are two black caption bars. <span class="cue">[PAUSE]</span> "Chlorophyll" became "chloro fill." <span class="cue">[PAUSE]</span> "Stomata" became "stoma ta." Those are the two words most likely to be on Maria's test.</p>
-<p>Then we put the same passage into Google Translate. The Spanish was understandable, but in two places it swapped the biology term for an everyday word. <span class="cue">[READ THE TWO CHANGED TERMS FROM THE REAL OUTPUT]</span> <span class="cue">[CLICK]</span></p>
+<p>Then we put the same passage into Google Translate. The Spanish was understandable, but in two places it swapped the biology term for an everyday word. You'll see those caption errors again in a minute, in our prototype. <span class="cue">[CLICK]</span></p>
   </aside>
 </section>
 
@@ -266,7 +269,10 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
   <p class="kicker">The artifact</p>
   <h1 class="big" style="max-width:1300px">So we built what this should look like.</h1>
   <p class="body" style="color:#E6E6EA">Same question. Same student. Different design.</p>
-  <p class="small">Live demo on the laptop →</p>
+  <ol class="demo-path" aria-label="Demo path">
+    <li>How it works today</li><li>Access profile</li><li>Same question, access-first</li><li>The Access Check</li><li>Daniel</li>
+  </ol>
+  <p class="small">Live demo on the laptop → <b style="color:#fff">ibraheemshaikh5.github.io/access-first-classroom</b></p>
   <div class="foot"><span>The Heat · TLPL 267</span><span>8</span></div>
   <aside class="notes">
 <p><span class="spk">Speaker 4 narrates · Speaker 3 drives · 3:00–5:30</span></p><p>So we built what this should look like. <span class="cue">[SWITCH PROJECTOR TO THE LAPTOP]</span></p>
@@ -347,7 +353,7 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
 <section class="slide heat" data-title="Our position">
   <h1 class="big" style="max-width:1350px">Making education more advanced doesn't make it more equitable by default.</h1>
   <p class="body" style="color:#FFE3D8;max-width:1300px">Equity has to be checked <b style="color:#fff">before</b> the tool reaches Maria, not after.</p>
-  <div class="foot"><span>Try it at our table · Leave a sticky note · Take a checklist</span><span>12</span></div>
+  <div class="foot"><span>Try it: ibraheemshaikh5.github.io/access-first-classroom · Leave a sticky note · Take a checklist</span><span>12</span></div>
   <aside class="notes">
 <p><span class="spk">Speaker 1 · 7:05–7:30</span></p><p>Making education more advanced doesn't make it more equitable by default. <span class="cue">[PAUSE]</span></p>
 <p>Equity has to be checked before the tool reaches Maria, not after. <span class="cue">[PAUSE]</span></p>
