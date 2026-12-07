@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<!--
+  ACCESS-FIRST CLASSROOM — Showcase slide deck (16:9)
+  The Heat · TLPL 267 · University of Maryland · Fall 2026
+
+  KEYS:  → / Space / PageDown  next      ← / PageUp  previous
+         Home / End  first / last        S  speaker-notes view (with timer)
+         F  full screen                  B  jump to backup ("if the demo breaks") slides
+  Slides 1–12 are the talk. Slides B1–B4 are static backups of the prototype.
+  The speaker notes ARE the script (the full version is in script-and-qa.md).
+  Runs offline. No external fonts or scripts.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access-First Classroom · Slides</title>
+<style>
+:root{
+  --heat:#B93815; --heat-dark:#8A2A10; --heat-tint:#FCEDE6;
+  --ink:#16161A; --muted:#45454D; --bg:#FBFAF7; --line:#D3CEC4;
+  --es:#1F4E8C; --ok:#1B6B3A; --bad:#B3261E; --focus:#0B57D0;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:#1E1E22;font-family:var(--font);color:var(--ink);overflow:hidden;}
+[hidden]{display:none!important;}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
+
+/* ---------- stage: fixed 1600×900 canvas, scaled to fit ---------- */
+#viewport{position:absolute;inset:0;display:grid;place-items:center;}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none;}
+.slide{position:absolute;inset:0;background:var(--bg);padding:90px 110px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+.slide .notes{display:none;}
+.slide h1,.slide h2{margin:0 0 28px;line-height:1.08;letter-spacing:-.015em;}
+.slide p{margin:0 0 20px;}
+.kicker{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--heat-dark);margin-bottom:18px;}
+.huge{font-size:120px;font-weight:850;}
+.big{font-size:82px;font-weight:820;}
+.mid{font-size:58px;font-weight:780;}
+.body{font-size:40px;line-height:1.3;}
+.small{font-size:28px;color:var(--muted);}
+.accent{color:var(--heat);}
+.es{color:var(--es);}
+.foot{position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;font-size:22px;color:var(--muted);}
+.dark{background:#141416;color:#fff;}
+.dark .small,.dark .foot{color:#C9C9CF;}
+.dark .kicker{color:#FF9B76;}
+.heat{background:var(--heat);color:#fff;}
+.heat .foot{color:#FFE3D8;}
+.placeholder{display:inline-block;border:4px dashed currentColor;border-radius:14px;padding:10px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;}
+.team-note{font-size:22px;background:#FFF3B0;color:#3B3000;border-radius:10px;padding:10px 16px;margin-top:14px;max-width:1200px;}
+
+/* slide-specific visuals */
+.maria-wrap{display:grid;grid-template-columns:1fr 520px;gap:80px;align-items:center;height:100%;}
+.desk{width:520px;height:520px;}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px;}
+.step{background:#fff;border:3px solid var(--line);border-radius:20px;padding:28px;min-height:230px;position:relative;}
+.step .n{font-size:30px;font-weight:850;color:var(--heat);}
+.step .t{font-size:36px;font-weight:780;line-height:1.15;margin-top:8px;}
+.step.fail{border-color:var(--bad);background:#FBE9E7;}
+.step.patch{border-color:#8A6D00;background:#FFF6D6;}
+.missing{margin-top:34px;font-size:38px;font-weight:700;}
+.missing span{background:var(--heat-tint);border-bottom:5px solid var(--heat);padding:0 8px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.card{background:#fff;border:3px solid var(--line);border-radius:22px;padding:34px 38px;}
+.card h3{font-size:40px;margin:0 0 12px;}
+.card p{font-size:32px;line-height:1.3;margin:0 0 10px;}
+.capbar{background:#000;color:#fff;font-size:56px;font-weight:600;padding:22px 34px;border-radius:12px;display:inline-block;margin:10px 0 0;}
+.capbar mark{background:#FFD84D;color:#111;border-radius:6px;padding:0 10px;}
+.correct{font-size:30px;color:var(--muted);margin:12px 0 30px;}
+.correct b{color:var(--ink);}
+.gt{border:4px dashed var(--heat);border-radius:18px;padding:22px 28px;background:#fff;}
+.gt h3{font-size:34px;margin:0 0 8px;}
+.gt .placeholder{font-size:26px;}
+.quote{font-size:56px;font-weight:700;line-height:1.2;border-left:14px solid var(--heat);padding-left:40px;}
+.curb{width:620px;}
+.defs{display:grid;gap:26px;}
+.def{font-size:38px;line-height:1.25;}
+.def b{display:block;font-size:30px;letter-spacing:.1em;text-transform:uppercase;color:var(--heat-dark);}
+.trade{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.trade .card{min-height:440px;}
+.trade .card h3{font-size:38px;}
+.trade .card .why{border-top:3px solid var(--line);padding-top:14px;margin-top:14px;font-size:28px;color:var(--muted);}
+.list{font-size:38px;line-height:1.3;margin:0;padding-left:1.1em;}
+.list li{margin-bottom:16px;}
+.also{margin-top:24px;font-size:30px;color:var(--muted);}
+
+/* backup mockups */
+.mock{border-radius:20px;overflow:hidden;border:3px solid #DDD;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.18);}
+.mock-top{background:linear-gradient(90deg,#5B4BF5,#9B7BFA);color:#fff;padding:14px 24px;font-size:24px;font-weight:800;}
+.mock-body{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+.mock-video{background:#14112B;border-radius:12px;aspect-ratio:16/9;position:relative;}
+.mock-video .capbar{position:absolute;left:5%;right:5%;bottom:16px;font-size:26px;padding:6px 12px;text-align:center;}
+.mock-text{font-size:15px;color:#9A9A9A;text-align:justify;line-height:1.45;}
+.mock-banner{background:#F6F4FF;color:#4B4770;padding:10px 24px;font-size:20px;}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--line);border-radius:14px;padding:14px 20px;font-size:28px;font-weight:700;background:#fff;}
+.sw{width:74px;height:40px;border-radius:20px;background:var(--ok);position:relative;flex:none;}
+.sw::after{content:"";position:absolute;right:5px;top:5px;width:30px;height:30px;border-radius:50%;background:#fff;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.srline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:36px;padding:10px 0;border-bottom:1px solid #333;}
+.srline.sil{color:#FFB4A0;font-family:var(--font);font-style:italic;font-size:32px;}
+
+/* ---------- HUD + notes view ---------- */
+#hud{position:fixed;right:16px;bottom:12px;color:#BBB;font-size:14px;z-index:5;}
+#notes-panel{display:none;}
+body.notes-mode #viewport{right:42%;}
+body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolute;top:0;right:0;bottom:0;width:42%;background:#FBFAF7;color:var(--ink);padding:24px 28px;overflow:auto;gap:12px;}
+#notes-panel h2{font-size:18px;margin:0;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+#notes-body{font-size:20px;line-height:1.45;}
+#notes-body p{margin:0 0 .7em;}
+#notes-body .cue{font-weight:800;color:var(--heat-dark);}
+#notes-body .spk{display:inline-block;font-weight:800;background:var(--ink);color:#fff;padding:1px 10px;border-radius:999px;font-size:15px;margin-bottom:4px;}
+.np-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:16px;}
+.np-row button{min-height:40px;padding:6px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:inherit;font-weight:700;cursor:pointer;}
+#timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;}
+#next-title{color:var(--muted);}
+@media print{ html,body{overflow:visible;height:auto;background:#fff;} #hud,#notes-panel{display:none!important;} #viewport{position:static;display:block;} #stage{transform:none!important;width:auto;height:auto;} .slide{position:relative;display:flex!important;width:1600px;height:900px;page-break-after:always;zoom:.6;} .slide[hidden]{display:flex!important;} }
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-label="Slides">
+
+<!-- ============ 1. THE LEARNER ============ -->
+<section class="slide" data-title="Meet Maria">
+  <div class="maria-wrap">
+    <div>
+      <p class="kicker">The learner</p>
+      <h1 class="huge">Meet Maria.</h1>
+      <p class="body">9th grade. Loves math. Moved from El Salvador two years ago. Learning English.</p>
+      <p class="small">Her school's new AI reading tool only works in English.</p>
+    </div>
+    <svg class="desk" viewBox="0 0 520 520" role="img" aria-label="Illustration: a student at a desk with an open biology book and a laptop showing English-only text.">
+      <rect x="0" y="0" width="520" height="520" rx="40" fill="#FCEDE6"/>
+      <circle cx="260" cy="170" r="70" fill="#7A4B2E"/>
+      <path d="M150 360 C 160 270, 360 270, 370 360 Z" fill="#B93815"/>
+      <rect x="60" y="350" width="400" height="22" rx="8" fill="#5B3B26"/>
+      <rect x="110" y="300" width="150" height="54" rx="6" fill="#fff" stroke="#16161A" stroke-width="4"/>
+      <path d="M185 300 V354" stroke="#16161A" stroke-width="4"/>
+      <rect x="290" y="270" width="140" height="84" rx="8" fill="#5B4BF5"/>
+      <text x="360" y="322" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">EN</text>
+    </svg>
+  </div>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>1</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 1 · 0:00–0:45</span></p><p>Meet Maria. <span class="cue">[PAUSE]</span></p>
+<p>On the screen is her name, next to a drawing of a student at a desk with a laptop that says "EN."</p>
+<p>Maria is a ninth grader. Her family moved here from El Salvador two years ago. She speaks Spanish at home, she's learning English, and she loves math.</p>
+<p>This fall, her biology class started using a new AI reading tool. It only works in English. So Maria copies one sentence at a time into Google Translate, reads it in Spanish, and goes back for the next one. She knows the science. She just can't get to it. <span class="cue">[PAUSE] [CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 2. THE LEARNER (line) ============ -->
+<section class="slide heat" data-title="Maria isn't behind">
+  <h1 class="huge" style="max-width:1300px">Maria isn't behind. The tool is.</h1>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>2</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 1</span></p><p>Maria isn't behind. The tool is. <span class="cue">[PAUSE] [CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 3. THE PROBLEM ============ -->
+<section class="slide" data-title="The problem">
+  <p class="kicker">The problem</p>
+  <h2 class="mid">Schools check for access after the tool is already in the room.</h2>
+  <ol class="timeline" aria-label="Timeline of how AI tools reach classrooms today">
+    <li class="step" style="list-style:none"><div class="n">1</div><div class="t">District adopts an AI tool</div></li>
+    <li class="step" style="list-style:none"><div class="n">2</div><div class="t">It rolls out to every classroom</div></li>
+    <li class="step fail" style="list-style:none"><div class="n">3</div><div class="t">It fails Maria</div></li>
+    <li class="step patch" style="list-style:none"><div class="n">4</div><div class="t">A teacher patches it by hand</div></li>
+  </ol>
+  <p class="missing">Missing: <span>an access check before step 1.</span></p>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>3</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 1 · 0:45</span></p><p>Here's what we set out to change. On the slide is a timeline with four boxes. A district adopts an AI tool. It rolls out to every classroom. It fails a student like Maria. Then a teacher patches it by hand.</p>
+<p>What's missing? Nobody checked whether it works for English learners, or for students with IEPs or 504 plans, until it was already in the room. <span class="cue">[HAND OFF TO SPEAKER 2] [CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 4. THE PROBLEM: Daniel + education debt ============ -->
+<section class="slide" data-title="An education debt">
+  <div class="two">
+    <div>
+      <p class="kicker">It's not only Maria</p>
+      <h2 class="mid">Daniel is blind and uses a screen reader.</h2>
+      <p class="body">If a tool isn't built for screen readers, he can't even find the question.</p>
+    </div>
+    <div class="card">
+      <h3>An education <span class="accent">debt</span>, not a student deficit.</h3>
+      <p class="small" style="font-size:26px">Ladson-Billings (2006)</p>
+      <p style="margin-top:24px"><b>Our question:</b> How should high schools adopt AI tools so that English learners and students with IEP or 504 accommodations get the same access as everyone else, from day one?</p>
+    </div>
+  </div>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>4</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 2 · 1:05</span></p><p>And it's not only Maria. Daniel is a ninth grader too. He's blind, and he uses a screen reader, which reads the screen out loud. If a tool isn't built for that, he can't even find the question.</p>
+<p>On the right of the slide is an idea from Gloria Ladson-Billings, one of our course readings: this is an education debt that schools owe students, not a deficit in them. Maria and Daniel are strong learners facing barriers.</p>
+<p>So our driving question: how should high schools adopt AI tools so that students who don't fit the tool's "default" learner get the same access as everyone else, from day one? <span class="cue">[CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 5. THE EVIDENCE: audit + real world ============ -->
+<section class="slide" data-title="What we found">
+  <p class="kicker">The evidence</p>
+  <h2 class="mid">The "default" student can see, hears fine, and reads English fluently.</h2>
+  <div class="two" style="margin-top:20px">
+    <div class="card">
+      <h3>Our Gradescope audit</h3>
+      <p>The tool assumed a sighted, English-writing, "average" student, and offered no real alternative for anyone else.</p>
+    </div>
+    <div class="card">
+      <h3>AI tools are being adopted at scale</h3>
+      <p>Code.org: <span class="placeholder" style="font-size:22px">[CODE.ORG DETAIL]</span></p>
+      <p>Khanmigo: <span class="placeholder" style="font-size:22px">[KHANMIGO DETAIL]</span></p>
+    </div>
+  </div>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>5</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 2 · 1:45</span></p><p>What did we find? On the left: when we audited Gradescope, it assumed a student who can see the screen and writes in English, with no real alternative for anyone else. On the right: tools like Code.org and Khanmigo are being adopted in classrooms at scale. <span class="cue">[CODE.ORG DETAIL] [KHANMIGO DETAIL]</span></p>
+<p>But we wanted to see it ourselves, on real class material. <span class="cue">[CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 6. THE EVIDENCE: our test ============ -->
+<section class="slide" data-title="Our test">
+  <p class="kicker">Our test · 9th-grade photosynthesis passage</p>
+  <h2 class="mid" style="margin-bottom:8px">YouTube auto-captions:</h2>
+  <div><span class="capbar">…a green pigment called <mark>chloro fill</mark>.</span></div>
+  <div><span class="capbar">…tiny openings called <mark>stoma ta</mark>.</span></div>
+  <p class="correct">Should be: <b>chlorophyll</b> and <b>stomata</b>.</p>
+  <div class="gt">
+    <h3>Google Translate, English → Spanish: understandable, but it swapped the biology term for an everyday word in two places.</h3>
+    <span class="placeholder">[PASTE REAL GOOGLE TRANSLATE OUTPUT]</span>
+    <p class="team-note">Team: paste the test passage (in script-and-qa.md) into translate.google.com, English → Spanish. Paste the two sentences with the changed terms here and highlight the terms. Delete this note.</p>
+  </div>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>6</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 2 · 2:05</span></p><p>Ibraheem read a ninth-grade photosynthesis passage out loud into YouTube's auto-captions. On the slide are two black caption bars. <span class="cue">[PAUSE]</span> "Chlorophyll" became "chloro fill." <span class="cue">[PAUSE]</span> "Stomata" became "stoma ta." Those are the two words most likely to be on Maria's test.</p>
+<p>Then we put the same passage into Google Translate. The Spanish was understandable, but in two places it swapped the biology term for an everyday word. <span class="cue">[READ THE TWO CHANGED TERMS FROM THE REAL OUTPUT]</span> <span class="cue">[CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 7. THE EVIDENCE: what students told us ============ -->
+<section class="slide" data-title="What students told us">
+  <p class="kicker">What students told us · our survey, 2 responses so far</p>
+  <p class="quote" style="font-size:50px">"I think translation options and ability to adjust the screen."</p>
+  <p class="small" style="margin:6px 0 26px">— Survey respondent, asked what AI tools should improve to support all students</p>
+  <ul class="list" style="font-size:32px">
+    <li><b>2 of 2</b> said the language in AI tools is too complicated, and asked for translation.</li>
+    <li><b>2 of 2</b> have seen an AI tool fail to meet a student's learning needs.</li>
+    <li><b>2 of 2</b> said schools should protect students' personal information before adopting a tool.</li>
+    <li><b>0 of 2</b> think schools do enough to teach students how to use accessibility features.</li>
+  </ul>
+  <p class="small" style="font-size:24px">A small sample, so we report counts, not percentages.</p>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>7</span></div>
+  <aside class="notes">
+    <p><span class="spk">Speaker 2 · 2:35</span></p>
+    <p>We also asked students directly. Our survey only has two responses so far, so this is a small sample, not a statistic. But they lined up with our test. On the slide is one student's answer and four counts. Both said AI tools use language that's too complicated, and both asked for translation. Both had seen an AI tool fail a student's learning needs. Neither thought schools do enough to teach students how to use accessibility features. And both said schools should protect students' personal information first, which is why our profile defaults to "Only me." When we asked what AI tools should improve, one student wrote: "translation options and ability to adjust the screen." <span class="cue">[CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 8. THE ARTIFACT ============ -->
+<section class="slide dark" data-title="Live demo">
+  <p class="kicker">The artifact</p>
+  <h1 class="big" style="max-width:1300px">So we built what this should look like.</h1>
+  <p class="body" style="color:#E6E6EA">Same question. Same student. Different design.</p>
+  <p class="small">Live demo on the laptop →</p>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>8</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 4 narrates · Speaker 3 drives · 3:00–5:30</span></p><p>So we built what this should look like. <span class="cue">[SWITCH PROJECTOR TO THE LAPTOP]</span></p>
+<p>This is our prototype. It's a real web page, not a mockup, so it works with real screen readers. <span class="cue">[S3: CLICK "MARIA"]</span></p>
+<p>This is how it works today: a made-up product that looks like a lot of real ones. Purple header, "AI-powered" badge, small gray text, all in English. <span class="cue">[S3: PLAY THE VIDEO]</span> Watch the captions. <span class="cue">[PAUSE UNTIL "CHLORO FILL" IS HIGHLIGHTED]</span> "Chloro fill." "Stoma ta." The real errors from our test. This is what Maria gets today.</p>
+<p><span class="cue">[S3: "TURN ON ACCESS PROFILE"]</span> Here's Maria's access profile. Every feature is already on, for every student. No diagnosis, no IEP. Nobody has to prove they deserve captions, and that protects students whose needs were never formally identified. And "Who can see your profile?" defaults to "Only me." Hold on to that one.</p>
+<p><span class="cue">[S3: "SHOW ME THE SAME QUESTION"]</span> Same question. Now it's English and Spanish side by side, and the science words stay science words: clorofila, cloroplasto, estomas. <span class="cue">[S3: ESPAÑOL, PLAY ~5 SECONDS, PAUSE]</span> That's read-aloud in Spanish. The captions now say "chlorophyll," checked by a teacher. AI does the first pass. A person checks it.</p>
+<p><span class="cue">[S3: "LABEL THE LEAF" → "CHLOROPLAST"]</span> Maria can choose an answer, type it in either language, say it, or label the diagram. The feedback comes back in both languages.</p>
+<p><span class="cue">[S3: "NEXT: THE ACCESS CHECK"]</span> This is the Access Check, and it's honest. Only two rows say "Tested": captions and translation, because those are the tests we actually ran. Both failed.</p>
+<p><span class="cue">[S3: P → "2 · DANIEL"]</span> Now Daniel. Close your eyes for five seconds. <span class="cue">[S3: "SIMULATE SCREEN-READER VIEW." Laptop: "button, button, button," then nothing.]</span> That's Daniel's default tool: buttons with no names, and a question drawn as a picture. <span class="cue">[S3: "HEAR THE ACCESS-FIRST VERSION"]</span> Same question. Now he can hear it.</p>
+<p><span class="cue">[S4: HOLD UP THE CHECKLIST]</span> And this is for anyone choosing classroom tools: the Access Check. Ten questions, in English, Spanish, and large print. <span class="cue">[BACK TO SLIDES] [CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 9. THE BIG QUESTION: position ============ -->
+<section class="slide" data-title="Design from the margins">
+  <p class="kicker">The Big Question</p>
+  <h2 class="mid">Design from the margins first.</h2>
+  <div class="two">
+    <div>
+      <svg class="curb" viewBox="0 0 620 300" role="img" aria-label="Illustration: a sidewalk curb cut, a small ramp from the sidewalk down to the street, used by a wheelchair, a stroller, and a rolling suitcase.">
+        <rect x="0" y="200" width="620" height="100" fill="#4A4A52"/>
+        <polygon points="0,120 230,120 330,200 0,200" fill="#CFCAC0"/>
+        <polygon points="230,120 420,120 420,200 330,200" fill="#B9B3A7"/>
+        <polygon points="420,120 620,120 620,200 420,200" fill="#CFCAC0"/>
+        <circle cx="120" cy="105" r="14" fill="#1F4E8C"/><circle cx="160" cy="105" r="14" fill="#1F4E8C"/><rect x="112" y="60" width="50" height="34" rx="6" fill="#1F4E8C"/>
+        <rect x="300" y="70" width="40" height="40" rx="8" fill="#B93815"/><circle cx="305" cy="116" r="7" fill="#16161A"/><circle cx="335" cy="116" r="7" fill="#16161A"/>
+        <rect x="480" y="66" width="44" height="46" rx="6" fill="#1B6B3A"/><circle cx="490" cy="116" r="5" fill="#16161A"/><circle cx="514" cy="116" r="5" fill="#16161A"/>
+      </svg>
+      <p class="small" style="margin-top:10px">The curb-cut effect: built for wheelchairs, used by everyone.</p>
+      <p class="small">Holiday &amp; Kwak (2023), "Designing at the margins"</p>
+    </div>
+    <div class="defs">
+      <p class="def"><b>Human</b>The teacher who knows the student makes the final call on accommodations. Not the AI.</p>
+      <p class="def"><b>Just</b>No student has to fight for access after a tool is already in their classroom.</p>
+    </div>
+  </div>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>9</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 4 · 5:30</span></p><p>Our position on the Big Question: design from the margins first. Designing for the average means designing for nobody. On the slide is a curb cut, the sidewalk ramp built for wheelchairs that now helps everyone with a stroller or a suitcase. Captions and read-aloud work the same way. Build them for Maria and Daniel, and they help the tired or distracted student too.</p>
+<p>"Human" means the teacher who knows the student makes the final call, not the AI. "Just" means no student should have to fight for access after a tool arrives. <span class="cue">[CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 10. THE BIG QUESTION: tradeoffs ============ -->
+<section class="slide" data-title="Tradeoffs we accept">
+  <p class="kicker">Tradeoffs we accept</p>
+  <div class="trade">
+    <div class="card"><h3>1. Slower adoption</h3><p>Some students wait longer for a tool that could help.</p><p class="why">Maria already waits, just after the tool is failing her.</p></div>
+    <div class="card"><h3>2. Teacher time</h3><p>Human checks cost time that under-resourced schools may not have.</p><p class="why">So: keep the check short, and make the district or vendor pay for it.</p></div>
+    <div class="card"><h3>3. Privacy</h3><p>Any record of accommodations can leak. The PowerSchool breach exposed IEP data for millions of students.</p><p class="why">So: "Only me" by default, and only on/off settings stored.</p></div>
+  </div>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>10</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 4 · 6:00</span></p><p>Our design has costs, and we'll say them out loud. Three cards. One: the check slows adoption. But Maria already waits. She just waits after the tool is failing her. Two: human checks cost teacher time, which could favor well-funded schools. So we keep the check short and ask the district or vendor to pay for it. Three: any record of accommodations can leak. The PowerSchool breach exposed IEP and disability information for millions of students. So the default is "Only me," and we store only on/off settings. But then a student could hide their profile from a teacher who needs it for their IEP. We let the student decide, and we know that's a real tension. <span class="cue">[HAND OFF TO SPEAKER 1] [CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 11. THE BIG QUESTION: what it doesn't do ============ -->
+<section class="slide" data-title="What it doesn't do yet">
+  <p class="kicker">What our design doesn't do (yet)</p>
+  <ul class="list">
+    <li>A checklist tells you <b>whether</b> a tool is accessible. It doesn't <b>make</b> it accessible.</li>
+    <li>If every tool fails, Maria keeps her ESOL teacher and the vendor gets a fix list. That's still a gap.</li>
+    <li>It doesn't reach students without internet or a device at home, like Aaliyah.</li>
+    <li>It may not reach schools without ESOL or special-education staff.</li>
+    <li>We didn't design for every disability, such as intellectual disabilities.</li>
+  </ul>
+  <p class="also">It also helps Sofia (inaccurate captions), Jordan (dyslexia and ADHD), and Eli (a tool that ignores his IEP). But we built it for Maria first.</p>
+  <div class="foot"><span>The Heat · TLPL 267</span><span>11</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 1 · 6:45</span></p><p>Here's what our design doesn't do. A checklist tells a school whether a tool is accessible. It doesn't make the tool accessible. If every tool fails, Maria keeps her ESOL teacher and the vendor gets a fix list, but that's still a gap. It doesn't reach Aaliyah, who has no internet at home, or schools without ESOL staff. And we didn't design for every disability.</p>
+<p>The same check helps students like Sofia, Jordan, and Eli. But we built it for Maria first, on purpose. <span class="cue">[CLICK]</span></p>
+  </aside>
+</section>
+
+<!-- ============ 12. CLOSE: the position line ============ -->
+<section class="slide heat" data-title="Our position">
+  <h1 class="big" style="max-width:1350px">Making education more advanced doesn't make it more equitable by default.</h1>
+  <p class="body" style="color:#FFE3D8;max-width:1300px">Equity has to be checked <b style="color:#fff">before</b> the tool reaches Maria, not after.</p>
+  <div class="foot"><span>Try it at our table · Leave a sticky note · Take a checklist</span><span>12</span></div>
+  <aside class="notes">
+<p><span class="spk">Speaker 1 · 7:05–7:30</span></p><p>Making education more advanced doesn't make it more equitable by default. <span class="cue">[PAUSE]</span></p>
+<p>Equity has to be checked before the tool reaches Maria, not after. <span class="cue">[PAUSE]</span></p>
+<p>Come try it at our table, leave a sticky note, and take a checklist home. Thank you.</p>
+<p><span class="cue">[STOP. NO SUMMARY. TAKE QUESTIONS.]</span></p>
+  </aside>
+</section>
+
+<!-- ============ BACKUP SLIDES: IF THE DEMO BREAKS ============ -->
+<section class="slide" data-title="Backup 1: How it works today" data-backup>
+  <p class="kicker">Backup · Maria, how it works today</p>
+  <div class="mock" role="img" aria-label="Mockup of the default tool: a purple header reading Nimbus Reader AI, a lesson video whose caption says 'a green pigment called chloro fill' with the error highlighted, a dense block of small gray English text, and a banner reading 'Adopted district-wide. Accessibility review: none.'">
+    <div class="mock-top">◆ Nimbus Reader AI &nbsp; ✨ AI-powered learning</div>
+    <div class="mock-body">
+      <div class="mock-video"><span class="capbar">…a green pigment called <mark>chloro fill</mark>.</span></div>
+      <div><p class="mock-text">Plants make their own food through a process called photosynthesis. Inside the cells of a leaf are small structures called chloroplasts. Each chloroplast contains a green pigment called chlorophyll. Chlorophyll absorbs energy from sunlight. The leaf also takes in carbon dioxide from the air through tiny openings called stomata…</p><p style="font-size:24px;font-weight:800;color:#2E2A4F">What does chlorophyll do in a leaf?</p><p style="font-size:18px;color:#9A9A9A">Explain your answer in a complete sentence (English).</p></div>
+    </div>
+    <div class="mock-banner">Adopted district-wide. <b>Accessibility review: none.</b></div>
+  </div>
+  <div class="foot"><span>If the demo breaks</span><span>B1</span></div>
+  <aside class="notes"><p><span class="cue">[SAY]</span> "The laptop's being stubborn, so here's a picture of the same screen." Then read the Speaker 4 demo lines for the default screen and describe the caption: "a green pigment called chloro fill."</p></aside>
+</section>
+
+<section class="slide" data-title="Backup 2: Access profile" data-backup>
+  <p class="kicker">Backup · Maria's access profile</p>
+  <h2 class="mid" style="font-size:48px">Your access profile. You control this.</h2>
+  <p style="font-size:28px;font-weight:800;color:var(--ok)">✓ On for every student. No diagnosis or IEP required.</p>
+  <div class="grid2" role="img" aria-label="Six switches, all turned on: Spanish alongside English, Read aloud, Accurate captions, Simplified layout and larger text, Screen-reader mode, Multiple ways to answer. Below them, 'Who can see your profile?' is set to 'Only me.'">
+    <div class="toggle-row">Spanish alongside English <span class="sw"></span></div>
+    <div class="toggle-row">Read aloud <span class="sw"></span></div>
+    <div class="toggle-row">Accurate captions <span class="sw"></span></div>
+    <div class="toggle-row">Simplified layout, larger text <span class="sw"></span></div>
+    <div class="toggle-row">Screen-reader mode <span class="sw"></span></div>
+    <div class="toggle-row">Multiple ways to answer <span class="sw"></span></div>
+  </div>
+  <p style="font-size:30px;margin-top:22px"><b>Who can see your profile?</b> ◉ Only me (default) &nbsp; ○ My teachers</p>
+  <div class="foot"><span>If the demo breaks</span><span>B2</span></div>
+  <aside class="notes"><p><span class="cue">[SAY]</span> "Here's the access profile." Point out: everything is on by default for every student, and "Who can see your profile?" is set to "Only me."</p></aside>
+</section>
+
+<section class="slide" data-title="Backup 3: Access-first version" data-backup>
+  <p class="kicker">Backup · Same question, access-first</p>
+  <div class="two" role="img" aria-label="Mockup of the access-first version: the passage in English and Spanish side by side with science terms highlighted, a caption bar reading 'a green pigment called chlorophyll' with a badge 'Vocabulary checked by a teacher', and four ways to answer: choose, type, speak, label the leaf.">
+    <div class="card">
+      <p style="font-size:26px"><b>English:</b> Each chloroplast contains a green pigment called <mark>chlorophyll</mark>.</p>
+      <p style="font-size:26px" class="es" lang="es" data-needs-review="es"><b>Español:</b> Cada cloroplasto contiene un pigmento verde llamado <mark>clorofila</mark>.</p>
+      <span class="capbar" style="font-size:30px">…a green pigment called chlorophyll.</span>
+      <p style="font-size:24px;color:var(--ok);font-weight:800;margin-top:12px">✓ Vocabulary checked by a teacher</p>
+    </div>
+    <div class="card">
+      <p style="font-size:34px;font-weight:800">What does chlorophyll do in a leaf?</p>
+      <p style="font-size:28px" class="es" lang="es" data-needs-review="es">¿Qué hace la clorofila en una hoja?</p>
+      <p style="font-size:26px">Choose · Type (EN/ES) · Speak · Label the leaf</p>
+      <p style="font-size:26px">▶ Read aloud: English or Español</p>
+    </div>
+  </div>
+  <div class="foot"><span>If the demo breaks</span><span>B3</span></div>
+  <aside class="notes"><p><span class="cue">[SAY]</span> "Same question, same student." Read the English and Spanish lines aloud, point to the corrected caption and the teacher-check badge, then name the four ways to answer.</p></aside>
+</section>
+
+<section class="slide dark" data-title="Backup 4: Daniel" data-backup>
+  <p class="kicker">Backup · What Daniel hears</p>
+  <div class="two" role="img" aria-label="Two transcripts of what a screen reader announces. Default tool: 'button, button, button,' then silence because the question is a picture. Access-first: 'Heading level 2: Question 1. What does chlorophyll do in a leaf? Radio button, B. It absorbs energy from sunlight, 2 of 4.'">
+    <div>
+      <h3 style="font-size:36px">Default tool</h3>
+      <div class="srline">"button"</div><div class="srline">"button"</div><div class="srline">"button"</div>
+      <div class="srline sil">[silence: the question is a picture]</div>
+    </div>
+    <div>
+      <h3 style="font-size:36px">Access-first</h3>
+      <div class="srline">"Heading level 2: Question 1."</div>
+      <div class="srline">"What does chlorophyll do in a leaf?"</div>
+      <div class="srline">"Radio button: B. It absorbs energy from sunlight. 2 of 4."</div>
+    </div>
+  </div>
+  <div class="foot"><span>If the demo breaks</span><span>B4</span></div>
+  <aside class="notes"><p><span class="cue">[SAY]</span> "Close your eyes. In the default tool, Daniel hears: button, button, button, and then nothing." Pause. "In ours, he hears: Question 1. What does chlorophyll do in a leaf? And the answer choices."</p></aside>
+</section>
+
+</main>
+</div>
+
+<aside id="notes-panel" aria-label="Speaker notes">
+  <div class="np-row"><span id="timer" aria-label="Elapsed time">0:00</span><button type="button" id="t-start">Start/Pause timer</button><button type="button" id="t-reset">Reset</button><span id="slide-num"></span></div>
+  <h2>Notes</h2>
+  <div id="notes-body"></div>
+  <p class="np-row" id="next-title"></p>
+</aside>
+<div id="hud" aria-hidden="true"></div>
+<div id="live" class="visually-hidden" aria-live="polite"></div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var N=slides.length, cur=0;
+  var stage=document.getElementById('stage'), vp=document.getElementById('viewport');
+  slides.forEach(function(s,i){
+    s.setAttribute('role','group');
+    s.setAttribute('aria-roledescription','slide');
+    s.setAttribute('aria-label',(s.hasAttribute('data-backup')?'Backup slide':'Slide '+(i+1))+': '+s.getAttribute('data-title'));
+  });
+  function fit(){
+    var r=vp.getBoundingClientRect();
+    var k=Math.min(r.width/1600, r.height/900);
+    stage.style.transform='scale('+k+')';
+  }
+  function go(i){
+    cur=Math.max(0,Math.min(N-1,i));
+    slides.forEach(function(s,j){ s.hidden = j!==cur; });
+    var s=slides[cur];
+    document.getElementById('hud').textContent=(cur+1)+' / '+N;
+    document.getElementById('live').textContent=s.getAttribute('aria-label');
+    var n=s.querySelector('.notes');
+    document.getElementById('notes-body').innerHTML=n?n.innerHTML:'';
+    document.getElementById('slide-num').textContent='Slide '+(cur+1)+' of '+N+' · '+s.getAttribute('data-title');
+    document.getElementById('next-title').textContent = cur<N-1 ? 'Next: '+slides[cur+1].getAttribute('data-title') : 'End of deck';
+    history.replaceState(null,'','#'+(cur+1));
+  }
+  // timer
+  var t0=null, acc=0, tick=null;
+  function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function render(){ document.getElementById('timer').textContent=fmt(acc+(t0?Date.now()-t0:0)); }
+  document.getElementById('t-start').onclick=function(){ if(t0){acc+=Date.now()-t0;t0=null;clearInterval(tick);} else {t0=Date.now();tick=setInterval(render,500);} render(); };
+  document.getElementById('t-reset').onclick=function(){ acc=0; t0=t0?Date.now():null; render(); };
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest && e.target.closest('button') && (e.key===' '||e.key==='Enter')) return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1);}
+    else if(k==='Home'){go(0);} else if(k==='End'){go(N-1);}
+    else if(k==='s'||k==='S'){document.body.classList.toggle('notes-mode');setTimeout(fit,0);}
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    else if(k==='b'||k==='B'){ var b=slides.findIndex(function(s){return s.hasAttribute('data-backup');}); if(b>=0) go(b); }
+  });
+  document.addEventListener('click',function(e){ if(e.target.closest('#notes-panel')) return; if(e.clientX>innerWidth*0.66) go(cur+1); else if(e.clientX<innerWidth*0.2) go(cur-1); });
+  window.addEventListener('resize',fit);
+  fit();
+  var h=parseInt((location.hash||'').slice(1),10);
+  go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

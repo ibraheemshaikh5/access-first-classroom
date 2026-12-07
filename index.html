@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+ ACCESS-FIRST CLASSROOM: 9th-Grade Biology
+ The Heat (Caden Heflin, Ryan Capriotti, Ibraheem Shaikh, Samay Gunda)
+ TLPL 267, University of Maryland, Fall 2026
+
+ HOW TO RUN
+   Double-click index.html. It opens in Chrome or Safari and runs fully
+   offline: no internet, no installs, no external fonts or scripts.
+   For the Showcase table, open:  index.html?kiosk=1
+   (kiosk mode returns to the welcome screen after 90 s of no activity).
+
+ PRESENTER SHORTCUTS
+   P            open/close presenter controls (reset, jump to any
+                screen, side-by-side compare, font size, kiosk mode)
+   Esc          close the presenter panel or screen-reader simulation
+   URL options  ?screen=welcome|default-maria|default-daniel|profile|
+                access|check|end|compare   &persona=maria|daniel
+                &scale=1.25  &kiosk=1
+
+ WHAT IS INTENTIONALLY BROKEN (do not "fix" these)
+   1. "Nimbus Reader AI" (a FICTIONAL product) on the "How it works
+      today" screens. Maria's version: dense low-contrast text, English
+      only, one way to answer, captions with the two REAL errors from our
+      test ("chloro fill", "stoma ta").
+   2. Daniel's version (#s-default-daniel): clickable divs with no role,
+      icon-only buttons with no name, the lesson and question drawn on a
+      <canvas> with no text alternative, no headings or landmarks, and a
+      scrambled tab order with an invisible focus stop. Every broken
+      element is wrapped in an "INTENTIONALLY INACCESSIBLE" comment.
+   Everything else (our frame, the access profile, the access-first
+   question, the Access Check, the end screen) is built to meet
+   WCAG 2.2 AA.
+
+ SPANISH: every Spanish string carries lang="es" and
+ data-needs-review="es". A fluent speaker must review all of them.
+=====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access-First Classroom: 9th-Grade Biology</title>
+<meta name="description" content="Same question. Same student. Different design. A prototype by The Heat for TLPL 267.">
+<style>
+/* ================================================================
+   1. TOKENS
+   ================================================================ */
+:root{
+  --scale:1;
+  --heat:#B93815;        /* The Heat accent. 5.9:1 on white */
+  --heat-dark:#8A2A10;
+  --heat-tint:#FCEDE6;
+  --ink:#1A1A1A;
+  --muted:#4A4A4A;       /* 8.6:1 on --bg */
+  --bg:#FBFAF7;
+  --card:#FFFFFF;
+  --line:#CFCAC0;
+  --focus:#0B57D0;
+  --ok:#1B6B3A;
+  --ok-tint:#E6F3EA;
+  --bad:#B3261E;
+  --bad-tint:#FBE9E7;
+  --es:#1F4E8C;          /* Spanish column accent. 8:1 on white */
+  --es-tint:#EAF1FB;
+  --radius:14px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html{font-size:calc(100% * var(--scale));}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;}
+p{margin:0 0 1em;}
+button,input,select,textarea{font:inherit;color:inherit;}
+a{color:var(--heat-dark);}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* Visible focus everywhere we control (WCAG 2.4.7 / 2.4.11) */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px;box-shadow:0 0 0 6px #fff;}
+h1:focus,h2:focus{outline:none;box-shadow:none;}
+
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;z-index:100;}
+.skip:focus{top:12px;}
+
+/* ================================================================
+   2. APP FRAME (our chrome)
+   ================================================================ */
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;}
+.flame{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#E8572A,var(--heat));flex:none;}
+.head-actions{display:flex;gap:8px;}
+.btn-quiet{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:.95rem;}
+.btn-quiet:hover{border-color:var(--ink);}
+.embed .app-head,.embed .skip{display:none;}
+
+main{display:block;}
+.screen{padding:32px 24px 64px;max-width:1240px;margin:0 auto;}
+.screen.wide{max-width:none;}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--heat-dark);margin-bottom:.5rem;}
+.lede{font-size:1.25rem;color:var(--muted);}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:650;cursor:pointer;text-decoration:none;color:var(--ink);font-size:1rem;}
+.btn:hover{background:#F2EFE9;}
+.btn-heat{background:var(--heat);border-color:var(--heat);color:#fff;}
+.btn-heat:hover{background:var(--heat-dark);border-color:var(--heat-dark);}
+.btn-big{font-size:1.2rem;min-height:60px;padding:14px 28px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+.callout{border-left:6px solid var(--heat);background:var(--heat-tint);padding:16px 20px;border-radius:0 12px 12px 0;}
+.callout strong{color:var(--heat-dark);}
+
+/* ================================================================
+   3. WELCOME (screen 0)
+   ================================================================ */
+#s-welcome{text-align:center;padding-top:56px;}
+#s-welcome h1{font-size:clamp(2.2rem,4.4vw,3.6rem);max-width:20ch;margin:0 auto .4em;letter-spacing:-.01em;}
+.persona-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:980px;margin:40px auto 32px;}
+.persona{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:28px;border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;min-height:220px;transition:border-color .15s,transform .15s;}
+.persona:hover{border-color:var(--heat);transform:translateY(-2px);}
+.p-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:#fff;}
+.persona[data-persona="maria"] .p-avatar{background:var(--heat);}
+.persona[data-persona="daniel"] .p-avatar{background:var(--es);}
+.p-name{font-size:1.8rem;font-weight:800;}
+.p-desc{font-size:1.1rem;color:var(--muted);}
+.p-go{margin-top:auto;font-weight:700;color:var(--heat-dark);}
+.welcome-foot{color:var(--muted);font-size:.95rem;}
+
+/* ================================================================
+   4. "NIMBUS READER AI" — the FICTIONAL default tool
+   Styled like a slick commercial product on purpose.
+   ================================================================ */
+.frame-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 20px;margin-bottom:16px;}
+.frame-title h1{font-size:2rem;margin:0;}
+.frame-tag{font-size:.9rem;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;}
+.nimbus{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(60,40,140,.18);border:1px solid #E7E3F7;font-family:var(--font);}
+.nim-top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:linear-gradient(90deg,#5B4BF5,#9B7BFA);color:#fff;}
+.nim-logo{font-weight:800;font-size:1.05rem;letter-spacing:.01em;}
+.nim-badge{font-size:.72rem;background:rgba(255,255,255,.22);padding:3px 9px;border-radius:999px;}
+.nim-spacer{flex:1;}
+.nim-avatar{width:32px;height:32px;border-radius:50%;background:#fff;color:#5B4BF5;display:grid;place-items:center;font-weight:800;font-size:.85rem;}
+.nim-body{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;padding:22px;}
+.nim-crumb{font-size:.72rem;color:#A3A3A3;text-transform:uppercase;letter-spacing:.1em;}
+.nim-lesson{font-size:1.15rem;font-weight:700;color:#2E2A4F;margin:4px 0 12px;}
+/* INTENTIONALLY FLAWED (Maria's default): tiny, low-contrast, justified, English-only text */
+.nim-passage{font-size:12.5px;line-height:1.45;color:#9A9A9A;text-align:justify;margin:0;}
+.nim-video{position:relative;aspect-ratio:16/9;background:#14112B;border-radius:12px;overflow:hidden;}
+.nim-video .vid-art{position:absolute;inset:0;display:grid;place-items:center;}
+.vid-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;}
+.vid-play svg{width:34px;height:34px;margin-left:6px;}
+.vid-progress{position:absolute;left:0;bottom:0;height:4px;background:#9B7BFA;width:0;}
+.cap-strip{position:absolute;left:4%;right:4%;bottom:14px;text-align:center;}
+.cap-strip span.cap-line{display:inline;background:rgba(0,0,0,.82);color:#fff;font-size:1.15rem;line-height:1.7;padding:2px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+mark.cap-err{background:#FFD84D;color:#111;padding:0 3px;border-radius:3px;text-decoration:underline wavy var(--bad);text-underline-offset:4px;}
+.nim-q{margin-top:6px;}
+.nim-qnum{font-size:.72rem;color:#A3A3A3;text-transform:uppercase;letter-spacing:.1em;}
+.nim-qtext{font-size:1.05rem;font-weight:700;color:#2E2A4F;margin:4px 0 8px;}
+.nim-opts{margin:0 0 10px;padding-left:1.2em;color:#8E8E8E;font-size:13px;}
+.nim-answer{width:100%;min-height:74px;border:1px solid #E2DEF5;border-radius:10px;padding:10px;font-size:13px;resize:vertical;}
+.nim-answer::placeholder{color:#B8B8B8;}
+.nim-submit{margin-top:8px;background:#5B4BF5;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;}
+.nim-banner{display:flex;justify-content:space-between;gap:12px;padding:10px 20px;background:#F6F4FF;color:#6B6790;font-size:.8rem;border-top:1px solid #E7E3F7;}
+.nim-banner b{color:#4B4770;}
+.nim-fictional{font-size:.85rem;color:var(--muted);margin-top:10px;}
+.cap-callout{margin-top:16px;}
+.after-default{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;}
+.after-default p{margin:0;font-size:1.1rem;}
+
+/* Daniel's broken version */
+.daniel-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;}
+.challenge{border:3px solid var(--ink);}
+.challenge h2{font-size:1.5rem;}
+.challenge ol{padding-left:1.3em;margin:0 0 1em;font-size:1.05rem;}
+.challenge li{margin-bottom:.4em;}
+.challenge .btn{display:block;width:100%;margin-top:10px;text-align:center;}
+kbd{font-family:ui-monospace,Menlo,monospace;background:#EEE;border:1px solid #BBB;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.9em;}
+#broken-canvas{display:block;width:100%;height:auto;cursor:pointer;background:#fff;}
+.nim-icons{display:flex;gap:6px;}
+.nim-icon{width:36px;height:36px;border:0;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;}
+.nim-icon svg{width:18px;height:18px;}
+.nim-fab{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#5B4BF5;cursor:pointer;margin:0 20px 18px auto;}
+.nim-fab-row{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:0 0 0 20px;}
+.nim-toast{font-size:.8rem;color:#9A9A9A;}
+.ghost-focus{position:absolute;opacity:0;width:1px;height:1px;}
+
+/* ================================================================
+   5. ACCESS PROFILE (screen 3)
+   ================================================================ */
+#s-profile .card{max-width:920px;}
+#s-profile h1{font-size:clamp(2rem,3.4vw,2.8rem);}
+.es-sub{display:block;color:var(--es);font-weight:600;font-size:.95em;margin-top:2px;}
+.default-note{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:var(--ok-tint);color:var(--ok);border:2px solid var(--ok);padding:10px 16px;border-radius:12px;margin:4px 0 20px;}
+.switch-list{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.switch-row{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;}
+.switch-row label{cursor:pointer;flex:1;}
+.sw-title{display:block;font-weight:700;font-size:1.05rem;}
+.sw-desc{display:block;color:var(--muted);font-size:.95rem;}
+.sw-state{font-size:.8rem;font-weight:800;min-width:2.4em;color:var(--muted);margin-top:4px;}
+input.sw{appearance:none;-webkit-appearance:none;flex:none;width:56px;height:32px;margin:0;border-radius:16px;background:#6B6B6B;position:relative;cursor:pointer;transition:background .15s;}
+input.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s;}
+input.sw:checked{background:var(--ok);}
+input.sw:checked::after{transform:translateX(24px);}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 20px;background:#fff;}
+legend{font-weight:800;font-size:1.15rem;padding:0 6px;}
+.radio-row{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px;}
+.radio-pill{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-weight:650;}
+.radio-pill:has(input:checked){border-color:var(--ink);background:#F2EFE9;}
+.radio-pill input{width:20px;height:20px;accent-color:var(--heat);}
+.tradeoff{font-size:.98rem;color:var(--ink);background:#FFF8E1;border:1px solid #E5C66A;border-radius:10px;padding:12px 14px;margin:0;}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 24px;}
+summary{cursor:pointer;padding:14px 18px;font-weight:750;min-height:44px;}
+details > div{padding:0 18px 16px;}
+
+/* ================================================================
+   6. ACCESS-FIRST QUESTION (screen 4) — must meet WCAG 2.2 AA
+   ================================================================ */
+#s-access{font-size:1.0625rem;}
+#s-access.simple{font-size:1.2rem;line-height:1.7;}
+.access-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end;margin-bottom:12px;}
+.access-head h1{font-size:2.1rem;margin:0;}
+.persona-tag{display:inline-block;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--heat-tint);color:var(--heat-dark);border:1px solid var(--heat);margin-bottom:8px;}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;}
+.access-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;}
+.access-section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;}
+.access-section h2{font-size:1.45rem;}
+.access-section h3{font-size:1.1rem;}
+.af-video{position:relative;aspect-ratio:16/9;max-height:360px;width:100%;background:#123524;border-radius:12px;overflow:hidden;}
+.af-video .vid-play{background:#fff;}
+.af-video .vid-progress{background:#7FD3A2;}
+.af-cap{min-height:3.6em;margin-top:10px;padding:10px 14px;background:#111;color:#fff;border-radius:10px;font-size:1.15em;}
+.af-cap .cap-placeholder{color:#D0D0D0;}
+.cap-meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;}
+.badge-ok{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;color:var(--ok);background:var(--ok-tint);border:1px solid var(--ok);padding:4px 10px;border-radius:999px;}
+.badge-raw{display:inline-flex;font-weight:700;font-size:.95rem;color:var(--bad);background:var(--bad-tint);border:1px solid var(--bad);padding:4px 10px;border-radius:999px;}
+.field-inline{display:flex;align-items:center;gap:8px;}
+select{min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;padding:0;list-style:none;}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--heat);background:var(--heat-tint);color:var(--heat-dark);font-weight:700;cursor:pointer;}
+.chip[aria-expanded="true"]{background:var(--heat);color:#fff;}
+.chip .chip-es{font-weight:600;}
+.wordhelp{border:2px dashed var(--heat);border-radius:12px;padding:12px 16px;margin-bottom:16px;}
+.wordhelp p{margin:.2em 0;}
+.player{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 14px;border-radius:12px;background:#F4F1EA;margin-bottom:16px;}
+.player .btn{min-height:44px;padding:8px 16px;}
+.player-msg{flex-basis:100%;margin:0;color:var(--muted);font-size:.95rem;}
+.bilingual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.no-es .bilingual{grid-template-columns:minmax(0,1fr);}
+.col h3{display:flex;align-items:center;gap:8px;}
+.col-es{border-left:4px solid var(--es);padding-left:16px;}
+.col-es h3{color:var(--es);}
+.col p{margin-bottom:.8em;}
+.vocab{font-weight:750;background:#FFF1C9;padding:0 2px;border-radius:3px;}
+.col-es .vocab{background:#DCE8FA;}
+.s.speaking{background:#FFE08A;outline:2px solid #B88A00;border-radius:3px;}
+.q-text{font-size:1.35em;font-weight:750;margin:0 0 .2em;}
+.q-text-es{font-size:1.15em;color:var(--es);font-weight:650;margin:0 0 1em;}
+[role="tablist"]{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;border-bottom:2px solid var(--line);padding-bottom:10px;}
+[role="tab"]{min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:700;}
+[role="tab"][aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:#fff;}
+[role="tabpanel"]{padding:4px 2px;}
+.mc{border:0;padding:0;margin:0 0 12px;background:none;}
+.mc-opt{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:12px 14px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;}
+.mc-opt:has(input:checked){border-color:var(--ink);background:#F2EFE9;}
+.mc-opt input{width:22px;height:22px;margin-top:3px;accent-color:var(--heat);flex:none;}
+.mc-letter{font-weight:800;}
+.opt-es{display:block;color:var(--es);font-size:.95em;}
+textarea.answer{width:100%;min-height:110px;padding:12px;border:2px solid var(--ink);border-radius:12px;background:#fff;}
+.label-help{font-weight:700;display:block;margin-bottom:6px;}
+.hint{color:var(--muted);font-size:.95em;}
+.leaf-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start;}
+.leaf-svg{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#FBFFF8;}
+.leaf-svg .part{cursor:pointer;}
+.leaf-svg .part.picked > *{stroke:var(--heat)!important;stroke-width:6!important;}
+.part-btns{display:grid;gap:10px;}
+.part-btn{min-height:52px;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:700;}
+.part-btn[aria-pressed="true"]{border-color:var(--ink);background:#F2EFE9;}
+.feedback{margin-top:16px;padding:16px 18px;border-radius:12px;font-size:1.05em;}
+.feedback:empty{display:none;}
+.feedback.good{background:var(--ok-tint);border:2px solid var(--ok);}
+.feedback.try{background:#FFF8E1;border:2px solid #B88A00;}
+.feedback p{margin:.2em 0;}
+.human-note{display:flex;gap:14px;align-items:flex-start;}
+.human-note .hn-icon{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800;}
+.textdesc{background:#F4F1EA;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.98em;}
+.no-es [data-es],.no-read .needs-read,.no-ways .needs-ways,.no-sr .needs-sr{display:none!important;}
+.af-next{display:flex;justify-content:flex-end;}
+
+/* ================================================================
+   7. ACCESS CHECK (screen 5)
+   ================================================================ */
+#s-check h1{font-size:2.2rem;}
+table{border-collapse:collapse;width:100%;background:#fff;}
+caption{text-align:left;font-weight:800;font-size:1.15rem;padding:0 0 10px;}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
+thead th{background:#F2EFE9;}
+.st{display:inline-block;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap;font-size:.92rem;}
+.st-fail{color:var(--bad);background:var(--bad-tint);border:1px solid var(--bad);}
+.st-pass{color:var(--ok);background:var(--ok-tint);border:1px solid var(--ok);}
+.st-none{color:#4A4A4A;background:#EEE;border:1px solid #999;}
+.st-demo{color:var(--es);background:var(--es-tint);border:1px solid var(--es);}
+.check-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:16px;}
+.legend-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;}
+
+/* ================================================================
+   8. END (screen 6)
+   ================================================================ */
+#s-end{text-align:center;padding-top:56px;}
+.position{font-size:clamp(2rem,4.6vw,3.8rem);font-weight:800;line-height:1.15;max-width:22ch;margin:0 auto .6em;letter-spacing:-.01em;}
+.position em{font-style:normal;color:var(--heat);}
+.end-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px;margin:24px auto;text-align:left;}
+.sticky{background:#FFE98A;border-radius:4px;padding:24px;box-shadow:0 8px 20px rgba(0,0,0,.12);transform:rotate(-1deg);}
+.sticky h2{font-size:1.35rem;}
+.qr{width:150px;height:150px;border:3px dashed var(--ink);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:.8rem;padding:8px;float:right;margin-left:16px;background:#fff;}
+
+/* ================================================================
+   9. COMPARE MODE, PRESENTER PANEL, SCREEN-READER SIMULATION
+   ================================================================ */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.compare-grid figure{margin:0;}
+.compare-grid figcaption{font-weight:800;font-size:1.2rem;margin-bottom:8px;}
+.compare-grid iframe{width:100%;height:calc(100vh - 170px);border:2px solid var(--ink);border-radius:12px;background:#fff;}
+
+dialog#presenter{border:0;border-radius:18px;padding:0;max-width:720px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.35);}
+dialog#presenter::backdrop{background:rgba(0,0,0,.45);}
+.pres-inner{padding:24px 28px;}
+.pres-inner h2{font-size:1.5rem;}
+.pres-inner h3{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:18px;}
+.jump-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.jump-grid .btn{justify-content:flex-start;min-height:44px;padding:8px 14px;font-size:.95rem;border-width:1px;}
+.scale-row{display:flex;gap:8px;align-items:center;}
+.check-row{display:flex;gap:12px;align-items:center;min-height:44px;}
+.check-row input{width:22px;height:22px;accent-color:var(--heat);}
+
+.srsim{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:flex;flex-direction:column;padding:40px clamp(20px,6vw,80px);overflow:auto;}
+.srsim h2{font-size:1.6rem;}
+.srsim-sub{color:#D6D6D6;max-width:70ch;}
+.srsim-lines{list-style:none;padding:0;margin:16px 0 24px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(1.1rem,2.2vw,1.6rem);flex:1;}
+.srsim-lines li{padding:6px 0;border-bottom:1px solid #333;}
+.srsim-lines li.silence{color:#FFB4A0;font-family:var(--font);font-style:italic;}
+.srsim .btn{background:#000;color:#fff;border-color:#fff;}
+.srsim .btn:hover{background:#222;}
+.srsim .btn-heat{background:var(--heat);border-color:var(--heat);}
+.srsim :focus-visible{box-shadow:0 0 0 6px #000;outline-color:#8AB4F8;}
+
+/* ================================================================
+   10. RESPONSIVE + MOTION
+   ================================================================ */
+@media (max-width:980px){
+  .nim-body,.daniel-layout,.check-grid,.leaf-wrap,.after-default{grid-template-columns:minmax(0,1fr);}
+  .switch-list,.end-grid,.jump-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:700px){
+  .persona-grid,.bilingual,.compare-grid{grid-template-columns:minmax(0,1fr);}
+  .screen{padding:20px 16px 48px;}
+  .app-head{padding:8px 16px;}
+  .brand span:last-child{font-size:.9rem;}
+}
+@media (min-width:1700px){ :root{--scale:1.15;} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="app-head">
+  <div class="brand"><span class="flame" aria-hidden="true"></span><span>The Heat · Access-First Classroom</span></div>
+  <div class="head-actions">
+    <button type="button" class="btn-quiet" id="btn-startover-top">Start over</button>
+    <button type="button" class="btn-quiet" id="btn-presenter" aria-haspopup="dialog">For presenters</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ==============================================================
+     SCREEN 0: WELCOME / ATTRACT
+     ============================================================== -->
+<section class="screen" id="s-welcome" data-title="Pick a student" aria-labelledby="h-welcome">
+  <p class="eyebrow">Access-First Classroom: 9th-Grade Biology</p>
+  <h1 id="h-welcome" tabindex="-1">Pick a student. Try the same biology question two ways.</h1>
+  <p class="lede">Same question. Same student. Different design.</p>
+  <div class="persona-grid">
+    <button type="button" class="persona" data-persona="maria">
+      <span class="p-avatar" aria-hidden="true">M</span>
+      <span class="p-name">Maria</span>
+      <span class="p-desc">9th grader, loves math, moved from El Salvador two years ago, learning English.</span>
+      <span class="p-go">Start with Maria <span aria-hidden="true">→</span></span>
+    </button>
+    <button type="button" class="persona" data-persona="daniel">
+      <span class="p-avatar" aria-hidden="true">D</span>
+      <span class="p-name">Daniel</span>
+      <span class="p-desc">9th grader, blind, uses a screen reader.</span>
+      <span class="p-go">Start with Daniel <span aria-hidden="true">→</span></span>
+    </button>
+  </div>
+  <p class="welcome-foot">A prototype by The Heat · TLPL 267 · University of Maryland · Fall 2026</p>
+  <p class="welcome-foot"><a href="checklist.html">The Access Check checklist</a> · <a href="checklist.html?large=1">Large print</a> · <a href="slides.html">Presentation slides</a></p>
+</section>
+
+<!-- ==============================================================
+     SCREEN 1: HOW IT WORKS TODAY — MARIA
+     "Nimbus Reader AI" is fictional. Its flaws are deliberate.
+     ============================================================== -->
+<section class="screen" id="s-default-maria" data-title="How it works today: Maria" aria-labelledby="h-dm" hidden>
+  <div class="frame-title">
+    <h1 id="h-dm" tabindex="-1">How it works today</h1>
+    <span class="frame-tag">Maria's view</span>
+  </div>
+
+  <div class="nimbus" role="region" aria-label="Default tool: Nimbus Reader AI (fictional)">
+    <div class="nim-top">
+      <span class="nim-logo">◆ Nimbus Reader AI</span>
+      <span class="nim-badge">✨ AI-powered learning</span>
+      <span class="nim-spacer"></span>
+      <span class="nim-avatar" aria-hidden="true">MR</span>
+    </div>
+    <div class="nim-body">
+      <div>
+        <div class="nim-crumb">Biology 9 · Unit 4 · Lesson 2</div>
+        <div class="nim-lesson">Photosynthesis</div>
+        <div class="nim-video" id="dm-video">
+          <div class="vid-art" aria-hidden="true">
+            <svg viewBox="0 0 160 90" width="60%"><circle cx="128" cy="20" r="12" fill="#FFD84D"/><path d="M30 70 C 40 30, 90 20, 120 45 C 95 70, 55 80, 30 70 Z" fill="#3C9D5D"/><path d="M34 68 L 112 46" stroke="#2A6E41" stroke-width="2"/></svg>
+          </div>
+          <button type="button" class="vid-play" id="dm-play" aria-label="Play lesson video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#5B4BF5"/></svg></button>
+          <div class="cap-strip" id="dm-cap"></div>
+          <div class="vid-progress" id="dm-progress"></div>
+        </div>
+        <div class="callout cap-callout" id="dm-callout" hidden>
+          <strong>These caption errors are real.</strong> We read a 9th-grade photosynthesis passage aloud into YouTube auto-captions. "Chlorophyll" came out as "chloro fill." "Stomata" came out as "stoma ta."
+        </div>
+      </div>
+      <div>
+        <!-- INTENTIONALLY FLAWED for Maria: dense, small, low-contrast, English-only text with no read-aloud or translation. -->
+        <p class="nim-passage">Plants make their own food through a process called photosynthesis. Inside the cells of a leaf are small structures called chloroplasts. Each chloroplast contains a green pigment called chlorophyll. Chlorophyll absorbs energy from sunlight. The leaf also takes in carbon dioxide from the air through tiny openings called stomata, and the roots bring in water from the soil. Using the energy captured by chlorophyll, the chloroplast turns carbon dioxide and water into glucose, a sugar the plant uses for energy and growth. Oxygen is released back into the air through the stomata. That oxygen is what we breathe.</p>
+        <div class="nim-q">
+          <div class="nim-qnum">Question 1 of 6</div>
+          <div class="nim-qtext">What does chlorophyll do in a leaf?</div>
+          <ol class="nim-opts" type="A">
+            <li>It lets carbon dioxide into the leaf.</li>
+            <li>It absorbs energy from sunlight.</li>
+            <li>It carries water up from the roots.</li>
+            <li>It stores glucose for the winter.</li>
+          </ol>
+          <label for="dm-answer" class="visually-hidden">Your answer</label>
+          <textarea id="dm-answer" class="nim-answer" placeholder="Explain your answer in a complete sentence (English)."></textarea>
+          <button type="button" class="nim-submit" id="dm-submit">Submit</button>
+          <span class="nim-toast" id="dm-toast" role="status"></span>
+        </div>
+        <!-- END INTENTIONALLY FLAWED -->
+      </div>
+    </div>
+    <div class="nim-banner"><span>Adopted district-wide. <b>Accessibility review: none.</b></span><span>English only</span></div>
+  </div>
+  <p class="nim-fictional">"Nimbus Reader AI" is a fictional tool. It combines design patterns common in classroom AI tools. The caption errors come from our own real test.</p>
+
+  <div class="after-default">
+    <p><strong>This is what Maria gets today.</strong> To keep up, she pastes sentences into Google Translate one at a time.</p>
+    <button type="button" class="btn btn-heat btn-big" data-go="profile">Turn on access profile <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<!-- ==============================================================
+     SCREEN 2: HOW IT WORKS TODAY — DANIEL (screen-reader failure)
+     Our frame and the challenge card are accessible.
+     The fictional tool inside is broken ON PURPOSE.
+     ============================================================== -->
+<section class="screen" id="s-default-daniel" data-title="How it works today: Daniel" aria-labelledby="h-dd" hidden>
+  <div class="frame-title">
+    <h1 id="h-dd" tabindex="-1">How it works today</h1>
+    <span class="frame-tag">Daniel's view</span>
+  </div>
+  <div class="daniel-layout">
+    <div>
+<!-- INTENTIONALLY INACCESSIBLE: demo of how tools fail screen-reader users. Do not fix.
+     Failures on purpose: no landmarks or headings; icon-only buttons with no accessible name;
+     scrambled positive tabindex; an invisible focus stop; lesson and question drawn on a
+     <canvas> with no text alternative; answer choices and submit are clickable regions/divs
+     with no role, name, or keyboard access. -->
+      <div class="nimbus">
+        <div class="nim-top">
+          <div class="nim-logo">◆ Nimbus Reader AI</div>
+          <div class="nim-spacer"></div>
+          <div class="nim-icons">
+            <button class="nim-icon" tabindex="3" onclick="void 0"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/></svg></button>
+            <button class="nim-icon" tabindex="1" onclick="void 0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v6l4 2" stroke="#fff" stroke-width="2" fill="none"/></svg></button>
+            <button class="nim-icon" tabindex="2" onclick="void 0"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2"/></svg></button>
+          </div>
+          <a href="#" class="ghost-focus" tabindex="4" onclick="return false"></a>
+        </div>
+        <canvas id="broken-canvas" width="960" height="560"></canvas>
+        <div class="nim-fab-row">
+          <span class="nim-toast" id="dd-toast"></span>
+          <div class="nim-fab" id="dd-submit"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h12M13 6l6 6-6 6" stroke="#fff" stroke-width="2.5" fill="none"/></svg></div>
+        </div>
+        <div class="nim-banner"><span>Adopted district-wide. Accessibility review: none.</span><span></span></div>
+      </div>
+<!-- END INTENTIONALLY INACCESSIBLE -->
+      <p class="nim-fictional">"Nimbus Reader AI" is a fictional tool. Its screen-reader failures are common real-world patterns, built here on purpose.</p>
+    </div>
+
+    <div class="card challenge" role="region" aria-labelledby="h-challenge">
+      <h2 id="h-challenge">Screen-reader challenge</h2>
+      <ol>
+        <li>Turn on VoiceOver (<kbd>Cmd</kbd>+<kbd>F5</kbd> on Mac) or NVDA.</li>
+        <li>Cover the screen with the card on the table.</li>
+        <li>Try to answer Question 1 using only what you hear.</li>
+      </ol>
+      <p>Don't want to turn on VoiceOver? Use the simulation. It hides the screen and plays what a screen reader would announce.</p>
+      <button type="button" class="btn" id="dd-sim">Simulate screen-reader view</button>
+      <button type="button" class="btn btn-heat" data-go="access">Can't do it? That's the point <span aria-hidden="true">→</span> Try the access-first version</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     SCREEN 3: ACCESS PROFILE
+     ============================================================== -->
+<section class="screen" id="s-profile" data-title="Your access profile" aria-labelledby="h-profile" hidden>
+  <h1 id="h-profile" tabindex="-1">Your access profile. You control this.
+    <span class="es-sub" lang="es" data-needs-review="es" data-es>Tu perfil de acceso. Tú lo controlas.</span></h1>
+
+  <p class="default-note"><span aria-hidden="true">✓</span> On for every student. No diagnosis or IEP required.</p>
+
+  <ul class="switch-list" aria-label="Access features">
+    <li class="switch-row"><input class="sw" type="checkbox" role="switch" id="t-es" data-setting="es" checked aria-describedby="d-es"><label for="t-es"><span class="sw-title">Spanish alongside English</span><span class="sw-desc" id="d-es">Read in both languages. Science words stay science words.</span></label><span class="sw-state" aria-hidden="true">On</span></li>
+    <li class="switch-row"><input class="sw" type="checkbox" role="switch" id="t-read" data-setting="read" checked aria-describedby="d-read"><label for="t-read"><span class="sw-title">Read aloud</span><span class="sw-desc" id="d-read">Listen in English or Spanish, at your own speed.</span></label><span class="sw-state" aria-hidden="true">On</span></li>
+    <li class="switch-row"><input class="sw" type="checkbox" role="switch" id="t-cap" data-setting="cap" checked aria-describedby="d-cap"><label for="t-cap"><span class="sw-title">Accurate captions</span><span class="sw-desc" id="d-cap">AI captions, with science vocabulary checked by a teacher.</span></label><span class="sw-state" aria-hidden="true">On</span></li>
+    <li class="switch-row"><input class="sw" type="checkbox" role="switch" id="t-simple" data-setting="simple" checked aria-describedby="d-simple"><label for="t-simple"><span class="sw-title">Simplified layout and larger text</span><span class="sw-desc" id="d-simple">More space, bigger words, one thing at a time.</span></label><span class="sw-state" aria-hidden="true">On</span></li>
+    <li class="switch-row"><input class="sw" type="checkbox" role="switch" id="t-sr" data-setting="sr" checked aria-describedby="d-sr"><label for="t-sr"><span class="sw-title">Screen-reader mode</span><span class="sw-desc" id="d-sr">Text descriptions of the video and diagrams, shown on screen.</span></label><span class="sw-state" aria-hidden="true">On</span></li>
+    <li class="switch-row"><input class="sw" type="checkbox" role="switch" id="t-ways" data-setting="ways" checked aria-describedby="d-ways"><label for="t-ways"><span class="sw-title">Multiple ways to answer</span><span class="sw-desc" id="d-ways">Choose, type, speak, or label a diagram.</span></label><span class="sw-state" aria-hidden="true">On</span></li>
+  </ul>
+
+  <fieldset>
+    <legend>Who can see your profile?</legend>
+    <div class="radio-row">
+      <label class="radio-pill"><input type="radio" name="share" value="me" checked> Only me (default)</label>
+      <label class="radio-pill"><input type="radio" name="share" value="teachers"> My teachers</label>
+    </div>
+    <p class="tradeoff"><strong>The tradeoff:</strong> If you keep this private, the school can still tell your teacher that you have an IEP, but not which features you turned on. Privacy protects you. Sharing helps your teacher know what works for you. You decide.</p>
+  </fieldset>
+
+  <details>
+    <summary>What we store</summary>
+    <div>
+      <p>Only your on/off settings, on this device. No diagnosis, no IEP document, and no names are sent to the AI company.</p>
+      <p>Why it matters: the PowerSchool data breach exposed student data, including IEP and disability information, for millions of students. Data a school never collects can't leak.</p>
+    </div>
+  </details>
+
+  <button type="button" class="btn btn-heat btn-big" data-go="access">Show me the same question <span aria-hidden="true">→</span></button>
+</section>
+
+<!-- ==============================================================
+     SCREEN 4: ACCESS-FIRST VERSION — same Q1
+     Target: WCAG 2.2 AA. Semantic headings, labels, focus, contrast,
+     lang="es" on Spanish, aria-live on captions and feedback.
+     ============================================================== -->
+<section class="screen" id="s-access" data-title="Access-first version" aria-labelledby="h-access" hidden>
+  <div class="access-head">
+    <div>
+      <span class="persona-tag" id="persona-tag">Maria's view</span>
+      <h1 id="h-access" tabindex="-1">Question 1: Photosynthesis</h1>
+      <a class="skip" href="#q1-section">Skip to the question</a>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn-quiet" data-go="profile">Change my access profile</button>
+      <button type="button" class="btn-quiet" id="af-sim">Simulate screen-reader view</button>
+    </div>
+  </div>
+
+  <div class="access-grid">
+
+    <!-- Lesson video + accurate captions -->
+    <section class="access-section" aria-labelledby="h-video">
+      <h2 id="h-video">Watch the lesson</h2>
+      <div class="af-video" id="af-video">
+        <div class="vid-art" aria-hidden="true" style="position:absolute;inset:0;display:grid;place-items:center">
+          <svg viewBox="0 0 160 90" width="50%"><circle cx="128" cy="20" r="12" fill="#FFD84D"/><path d="M30 70 C 40 30, 90 20, 120 45 C 95 70, 55 80, 30 70 Z" fill="#3C9D5D"/><path d="M34 68 L 112 46" stroke="#2A6E41" stroke-width="2"/></svg>
+        </div>
+        <button type="button" class="vid-play" id="af-play" aria-label="Play lesson video with captions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#1B6B3A"/></svg></button>
+        <div class="vid-progress" id="af-progress"></div>
+      </div>
+      <div class="af-cap" id="af-cap" aria-live="polite" aria-atomic="true"><span class="cap-placeholder">Captions appear here when the video plays.</span></div>
+      <div class="cap-meta">
+        <span class="badge-ok" id="cap-badge"><span aria-hidden="true">✓</span> Vocabulary checked by a teacher</span>
+        <span class="badge-raw" id="cap-raw" hidden>Raw AI captions: not checked by a teacher</span>
+        <div class="field-inline" data-es>
+          <label for="cap-lang">Caption language</label>
+          <select id="cap-lang"><option value="en">English</option><option value="es" lang="es">Español</option></select>
+        </div>
+      </div>
+      <p class="textdesc needs-sr"><strong>Video description:</strong> An animated leaf. Sunlight shines on it, and arrows show carbon dioxide going in through small openings and oxygen coming out. The narrator reads the passage below.</p>
+    </section>
+
+    <!-- Bilingual passage, vocabulary, read-aloud -->
+    <section class="access-section" aria-labelledby="h-read">
+      <h2 id="h-read">Read the passage</h2>
+
+      <h3 id="h-words">Key words <span lang="es" data-es data-needs-review="es">· Palabras clave</span></h3>
+      <ul class="chips" aria-labelledby="h-words">
+        <li><button type="button" class="chip" data-term="chlorophyll" aria-expanded="false" aria-controls="wordhelp">chlorophyll <span class="chip-es" data-es>· <span lang="es" data-needs-review="es">clorofila</span></span></button></li>
+        <li><button type="button" class="chip" data-term="chloroplast" aria-expanded="false" aria-controls="wordhelp">chloroplast <span class="chip-es" data-es>· <span lang="es" data-needs-review="es">cloroplasto</span></span></button></li>
+        <li><button type="button" class="chip" data-term="stomata" aria-expanded="false" aria-controls="wordhelp">stomata <span class="chip-es" data-es>· <span lang="es" data-needs-review="es">estomas</span></span></button></li>
+        <li><button type="button" class="chip" data-term="glucose" aria-expanded="false" aria-controls="wordhelp">glucose <span class="chip-es" data-es>· <span lang="es" data-needs-review="es">glucosa</span></span></button></li>
+        <li><button type="button" class="chip" data-term="co2" aria-expanded="false" aria-controls="wordhelp">carbon dioxide <span class="chip-es" data-es>· <span lang="es" data-needs-review="es">dióxido de carbono</span></span></button></li>
+      </ul>
+      <div class="wordhelp" id="wordhelp" role="region" aria-live="polite" aria-label="Word help" hidden></div>
+
+      <div class="player needs-read" role="group" aria-labelledby="h-listen">
+        <h3 id="h-listen" style="margin:0">Listen</h3>
+        <button type="button" class="btn" id="ra-play" aria-pressed="false">▶ Play</button>
+        <div class="field-inline">
+          <label for="ra-lang">Language</label>
+          <select id="ra-lang">
+            <option value="en-US">English (US)</option>
+            <option value="es-US" lang="es">Español (EE. UU.)</option>
+            <option value="es-MX" lang="es">Español (México)</option>
+          </select>
+        </div>
+        <div class="field-inline">
+          <label for="ra-rate">Speed</label>
+          <select id="ra-rate"><option value="0.75">Slower</option><option value="1" selected>Normal</option><option value="1.2">Faster</option></select>
+        </div>
+        <p class="player-msg" id="ra-msg" role="status"></p>
+      </div>
+
+      <div class="bilingual">
+        <div class="col col-en">
+          <h3>English</h3>
+          <p><span class="s" data-s="0">Plants make their own food through a process called photosynthesis.</span> <span class="s" data-s="1">Inside the cells of a leaf are small structures called <span class="vocab">chloroplasts</span>.</span> <span class="s" data-s="2">Each chloroplast contains a green pigment called <span class="vocab">chlorophyll</span>.</span></p>
+          <p><span class="s" data-s="3">Chlorophyll absorbs energy from sunlight.</span> <span class="s" data-s="4">The leaf also takes in <span class="vocab">carbon dioxide</span> from the air through tiny openings called <span class="vocab">stomata</span>, and the roots bring in water from the soil.</span></p>
+          <p><span class="s" data-s="5">Using the energy captured by chlorophyll, the chloroplast turns carbon dioxide and water into <span class="vocab">glucose</span>, a sugar the plant uses for energy and growth.</span> <span class="s" data-s="6">Oxygen is released back into the air through the stomata.</span> <span class="s" data-s="7">That oxygen is what we breathe.</span></p>
+        </div>
+        <div class="col col-es" lang="es" data-es data-needs-review="es">
+          <h3>Español</h3>
+          <p><span class="s" data-s="0">Las plantas producen su propio alimento mediante un proceso llamado fotosíntesis.</span> <span class="s" data-s="1">Dentro de las células de una hoja hay unas estructuras pequeñas llamadas <span class="vocab">cloroplastos</span>.</span> <span class="s" data-s="2">Cada cloroplasto contiene un pigmento verde llamado <span class="vocab">clorofila</span>.</span></p>
+          <p><span class="s" data-s="3">La clorofila absorbe la energía de la luz solar.</span> <span class="s" data-s="4">La hoja también toma <span class="vocab">dióxido de carbono</span> del aire a través de unas aberturas diminutas llamadas <span class="vocab">estomas</span>, y las raíces absorben agua del suelo.</span></p>
+          <p><span class="s" data-s="5">Con la energía que capta la clorofila, el cloroplasto transforma el dióxido de carbono y el agua en <span class="vocab">glucosa</span>, un azúcar que la planta usa para obtener energía y crecer.</span> <span class="s" data-s="6">El oxígeno se libera de nuevo al aire a través de los estomas.</span> <span class="s" data-s="7">Ese oxígeno es el que respiramos.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question 1, multiple ways to answer -->
+    <section class="access-section" id="q1-section" aria-labelledby="h-q1" tabindex="-1">
+      <h2 id="h-q1">Question 1</h2>
+      <p class="q-text" id="q1-text">What does chlorophyll do in a leaf?</p>
+      <p class="q-text-es" lang="es" data-es data-needs-review="es">¿Qué hace la clorofila en una hoja?</p>
+
+      <div role="tablist" aria-label="Ways to answer" class="needs-ways" id="ways-tabs">
+        <button type="button" role="tab" id="tab-mc" aria-controls="panel-mc" aria-selected="true">Choose an answer</button>
+        <button type="button" role="tab" id="tab-type" aria-controls="panel-type" aria-selected="false" tabindex="-1">Type</button>
+        <button type="button" role="tab" id="tab-speak" aria-controls="panel-speak" aria-selected="false" tabindex="-1">Speak</button>
+        <button type="button" role="tab" id="tab-leaf" aria-controls="panel-leaf" aria-selected="false" tabindex="-1">Label the leaf</button>
+      </div>
+
+      <!-- (a) multiple choice -->
+      <div role="tabpanel" id="panel-mc" aria-labelledby="tab-mc">
+        <fieldset class="mc">
+          <legend class="visually-hidden">What does chlorophyll do in a leaf?</legend>
+          <label class="mc-opt"><input type="radio" name="q1" value="a"><span><span class="mc-letter">A.</span> It lets carbon dioxide into the leaf. <span class="opt-es" lang="es" data-es data-needs-review="es">Deja entrar el dióxido de carbono a la hoja.</span></span></label>
+          <label class="mc-opt"><input type="radio" name="q1" value="b"><span><span class="mc-letter">B.</span> It absorbs energy from sunlight. <span class="opt-es" lang="es" data-es data-needs-review="es">Absorbe la energía de la luz solar.</span></span></label>
+          <label class="mc-opt"><input type="radio" name="q1" value="c"><span><span class="mc-letter">C.</span> It carries water up from the roots. <span class="opt-es" lang="es" data-es data-needs-review="es">Lleva el agua desde las raíces.</span></span></label>
+          <label class="mc-opt"><input type="radio" name="q1" value="d"><span><span class="mc-letter">D.</span> It stores glucose for the winter. <span class="opt-es" lang="es" data-es data-needs-review="es">Guarda la glucosa para el invierno.</span></span></label>
+        </fieldset>
+        <button type="button" class="btn btn-heat" id="mc-check">Check my answer</button>
+      </div>
+
+      <!-- (b) type in English or Spanish -->
+      <div role="tabpanel" id="panel-type" aria-labelledby="tab-type" hidden>
+        <label class="label-help" for="type-answer">Type your answer in English or Spanish <span lang="es" data-es data-needs-review="es">(o en español)</span></label>
+        <textarea class="answer" id="type-answer" aria-describedby="type-hint"></textarea>
+        <p class="hint" id="type-hint">Any language is fine. Your teacher reads it, not just the AI.</p>
+        <button type="button" class="btn btn-heat" id="type-check">Check my answer</button>
+      </div>
+
+      <!-- (c) speak -->
+      <div role="tabpanel" id="panel-speak" aria-labelledby="tab-speak" hidden>
+        <div class="btn-row" style="margin-bottom:12px">
+          <button type="button" class="btn btn-heat" id="speak-start">🎤 Start speaking</button>
+          <div class="field-inline">
+            <label for="speak-lang">I'll speak in</label>
+            <select id="speak-lang"><option value="en-US">English</option><option value="es-US" lang="es">Español</option></select>
+          </div>
+        </div>
+        <p class="hint" id="speak-support"></p>
+        <label class="label-help" for="speak-answer">What we heard (you can edit it)</label>
+        <textarea class="answer" id="speak-answer"></textarea>
+        <button type="button" class="btn" id="speak-check" style="margin-top:10px">Check my answer</button>
+      </div>
+
+      <!-- (d) label the leaf -->
+      <div role="tabpanel" id="panel-leaf" aria-labelledby="tab-leaf" hidden>
+        <p><strong id="leaf-q">Which part of this leaf cell captures light?</strong> <span class="opt-es" lang="es" data-es data-needs-review="es">¿Qué parte de esta célula de la hoja capta la luz?</span></p>
+        <div class="leaf-wrap">
+          <svg class="leaf-svg" viewBox="0 0 400 280" role="img" aria-labelledby="leaf-title leaf-desc">
+            <title id="leaf-title">Diagram of a leaf cell</title>
+            <desc id="leaf-desc">A rectangular plant cell. A thick outer cell wall surrounds it. A large vacuole fills the center. A round nucleus sits at the top left. Several small green oval chloroplasts line the edges.</desc>
+            <g class="part" data-part="wall"><rect x="12" y="12" width="376" height="256" rx="26" fill="#E7F5DC" stroke="#4E7F2F" stroke-width="12"/></g>
+            <g class="part" data-part="vacuole"><rect x="110" y="80" width="200" height="130" rx="50" fill="#D8ECFA" stroke="#5C8DB8" stroke-width="3"/></g>
+            <g class="part" data-part="nucleus"><circle cx="72" cy="70" r="30" fill="#E8D3F2" stroke="#7A4E99" stroke-width="3"/><circle cx="76" cy="66" r="9" fill="#B48ACF"/></g>
+            <g class="part" data-part="chloroplast">
+              <ellipse cx="160" cy="44" rx="24" ry="12" fill="#3C9D5D" stroke="#1F5E33" stroke-width="3"/>
+              <ellipse cx="250" cy="42" rx="24" ry="12" fill="#3C9D5D" stroke="#1F5E33" stroke-width="3"/>
+              <ellipse cx="340" cy="90" rx="12" ry="24" fill="#3C9D5D" stroke="#1F5E33" stroke-width="3"/>
+              <ellipse cx="340" cy="190" rx="12" ry="24" fill="#3C9D5D" stroke="#1F5E33" stroke-width="3"/>
+              <ellipse cx="200" cy="240" rx="24" ry="12" fill="#3C9D5D" stroke="#1F5E33" stroke-width="3"/>
+              <ellipse cx="60" cy="190" rx="12" ry="24" fill="#3C9D5D" stroke="#1F5E33" stroke-width="3"/>
+            </g>
+          </svg>
+          <div class="part-btns" role="group" aria-labelledby="leaf-q">
+            <button type="button" class="part-btn" data-part="wall" aria-pressed="false">Cell wall <span class="opt-es" lang="es" data-es data-needs-review="es">Pared celular</span></button>
+            <button type="button" class="part-btn" data-part="nucleus" aria-pressed="false">Nucleus <span class="opt-es" lang="es" data-es data-needs-review="es">Núcleo</span></button>
+            <button type="button" class="part-btn" data-part="chloroplast" aria-pressed="false">Chloroplast (small green ovals) <span class="opt-es" lang="es" data-es data-needs-review="es">Cloroplasto (óvalos verdes pequeños)</span></button>
+            <button type="button" class="part-btn" data-part="vacuole" aria-pressed="false">Vacuole <span class="opt-es" lang="es" data-es data-needs-review="es">Vacuola</span></button>
+          </div>
+        </div>
+        <p class="textdesc needs-sr"><strong>Diagram description:</strong> A rectangular plant cell. A thick outer cell wall surrounds it. A large vacuole fills the center. A round nucleus sits at the top left. Small green oval chloroplasts line the edges.</p>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Human in the loop -->
+    <section class="access-section human-note" aria-labelledby="h-human">
+      <span class="hn-icon" aria-hidden="true">✓</span>
+      <div>
+        <h2 id="h-human" style="font-size:1.2rem">A person checked this</h2>
+        <p>AI translated and captioned this lesson. Ms. Rivera (ESOL teacher) reviewed the biology terms.</p>
+        <p class="hint" style="margin:0">Ms. Rivera is a fictional example. In this prototype, our Spanish was reviewed by [CONFIRM WHO CHECKED IT].</p>
+      </div>
+    </section>
+
+    <div class="af-next">
+      <button type="button" class="btn btn-heat btn-big" data-go="check">Next: the Access Check <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     SCREEN 5: THE ACCESS CHECK — honest status for every row
+     Only rows we actually tested are marked "Tested".
+     ============================================================== -->
+<section class="screen" id="s-check" data-title="The Access Check" aria-labelledby="h-check" hidden>
+  <p class="eyebrow">The Access Check</p>
+  <h1 id="h-check" tabindex="-1">Would this pass the Access Check?</h1>
+  <p class="lede">The same 10 questions on our take-home checklist. We only mark something "Tested" if we really tested it.</p>
+
+  <div class="check-grid">
+    <table>
+      <caption>Results so far</caption>
+      <thead>
+        <tr><th scope="col">Checklist question</th><th scope="col">Real tools we tested</th><th scope="col">Our access-first prototype</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1. Screen reader can complete an assignment</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span></td></tr>
+        <tr><th scope="row">2. Keyboard only, no mouse</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span></td></tr>
+        <tr><th scope="row">3. Captions accurate on subject vocabulary</th><td><span class="st st-fail">Tested ✗ Failed</span><br>YouTube auto-captions: "chlorophyll" → "chloro fill," "stomata" → "stoma ta."</td><td><span class="st st-demo">Prototype demonstration</span><br>Teacher-checked captions (simulated).</td></tr>
+        <tr><th scope="row">4. Home languages, with subject terms kept</th><td><span class="st st-fail">Tested ✗ Failed</span><br>Google Translate (Spanish): understandable, but used an everyday word instead of the biology term in two places.</td><td><span class="st st-demo">Prototype demonstration</span><br>Spanish keeps <span lang="es" data-needs-review="es">clorofila, cloroplasto, estomas</span>. Pending fluent review.</td></tr>
+        <tr><th scope="row">5. Read-aloud</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span></td></tr>
+        <tr><th scope="row">6. More than one way to show learning</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span></td></tr>
+        <tr><th scope="row">7. Access features on for everyone by default</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span></td></tr>
+        <tr><th scope="row">8. Minimal data, student controls who sees it</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span><br>Design: "Only me" by default.</td></tr>
+        <tr><th scope="row">9. Human check where accuracy matters</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Prototype demonstration</span></td></tr>
+        <tr><th scope="row">10. A human alternative and a vendor fix list if it fails</th><td><span class="st st-none">Not yet tested</span></td><td><span class="st st-demo">Design rule</span><br>Not adopted until fixed or a human alternative is in place.</td></tr>
+      </tbody>
+    </table>
+
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <h2 style="font-size:1.2rem">What the labels mean</h2>
+        <ul class="legend-list">
+          <li><span class="st st-fail">Tested ✗ Failed</span> We ran this test ourselves on real class material.</li>
+          <li><span class="st st-none">Not yet tested</span> We haven't run this test on a real tool yet.</li>
+          <li><span class="st st-demo">Prototype demonstration</span> Our prototype shows how it should work. It isn't a product, and nobody has audited it.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <p style="margin:0"><strong>Honest limit:</strong> a checklist tells a school whether a tool is accessible. It doesn't make the tool accessible.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h2 style="font-size:1.2rem">Our Google Translate test, English → Spanish</h2>
+        <!-- When filled, wrap the pasted Spanish in <p lang="es"> and wrap each changed term in <mark>. -->
+        <p style="border:2px dashed var(--heat);border-radius:10px;padding:10px 12px;margin-bottom:8px">[PASTE REAL GOOGLE TRANSLATE OUTPUT]</p>
+        <p class="hint" style="background:#FFF8C5;border:1px solid #C9A400;border-radius:8px;padding:8px 10px;margin:0">Team: Paste the passage (in script-and-qa.md) into translate.google.com (English → Spanish), copy the result here, and highlight the biology terms it changed. Delete this note.</p>
+      </div>
+    </div>
+  </div>
+
+  <table style="margin-top:28px">
+    <caption>Default tool vs. access-first tool, same Question 1</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Default tool (fictional, "how it works today")</th><th scope="col">Access-first tool</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Captions</th><td>Uncorrected auto-captions. Shows the real errors from our test.</td><td>AI first pass, then a teacher checks the science words.</td></tr>
+      <tr><th scope="row">Translation</th><td>English only. Students translate on their own, one sentence at a time.</td><td>English and Spanish side by side, with the technical terms kept.</td></tr>
+      <tr><th scope="row">Screen reader</th><td>Unlabeled buttons. Question drawn as a picture with no description.</td><td>Headings, labels, a full keyboard path, and text descriptions.</td></tr>
+      <tr><th scope="row">Read-aloud</th><td>None.</td><td>English or Spanish, adjustable speed, sentence highlighting.</td></tr>
+      <tr><th scope="row">Ways to answer</th><td>Type a sentence in English.</td><td>Choose, type (English or Spanish), speak, or label the leaf.</td></tr>
+      <tr><th scope="row">Data stored</th><td>Not disclosed.</td><td>On/off settings only, on the student's device. Shared only if the student chooses.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="btn-row" style="margin-top:28px;justify-content:flex-end">
+    <button type="button" class="btn btn-heat btn-big" data-go="end">Finish <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<!-- ==============================================================
+     SCREEN 6: END
+     ============================================================== -->
+<section class="screen" id="s-end" data-title="Your turn" aria-labelledby="h-end" hidden>
+  <h1 id="h-end" class="position" tabindex="-1">Making education more advanced doesn't make it <em>more equitable</em> by default.</h1>
+  <div class="end-grid">
+    <div class="sticky">
+      <h2>Your turn: grab a sticky note</h2>
+      <p style="margin:0;font-size:1.15rem">Name one tool at your school that would fail this check, or one student it would leave out. Stick it on the wall.</p>
+    </div>
+    <div class="card">
+      <div class="qr" role="img" aria-label="QR code placeholder. The QR code will link to the accessible checklist.">[QR CODE: ADD LINK TO checklist.html ONCE HOSTED]</div>
+      <h2 style="font-size:1.35rem">Take the Access Check home</h2>
+      <p>Grab a printed one-pager from the table: English, Spanish, or large print.</p>
+      <p><a href="checklist.html">Open the accessible checklist</a><br><a href="checklist.html?large=1">Open the large-print checklist</a></p>
+    </div>
+  </div>
+  <button type="button" class="btn btn-heat btn-big" id="btn-startover">Start over for the next visitor</button>
+</section>
+
+<!-- ==============================================================
+     COMPARE MODE (presenter): default left, access-first right
+     ============================================================== -->
+<section class="screen wide" id="s-compare" data-title="Side by side" aria-labelledby="h-compare" hidden>
+  <h1 id="h-compare" tabindex="-1" style="font-size:1.6rem">Same question. Same student. Different design.</h1>
+  <div class="compare-grid">
+    <figure><figcaption>How it works today</figcaption><iframe id="cmp-left" title="Default tool, how it works today"></iframe></figure>
+    <figure><figcaption>Access-first</figcaption><iframe id="cmp-right" title="Access-first version of the same question"></iframe></figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ==============================================================
+     PRESENTER CONTROLS (P key or "For presenters")
+     ============================================================== -->
+<dialog id="presenter" aria-labelledby="h-pres">
+  <div class="pres-inner">
+    <h2 id="h-pres">Presenter controls</h2>
+    <div class="btn-row">
+      <button type="button" class="btn btn-heat" id="pres-reset">Reset for next visitor</button>
+      <button type="button" class="btn" id="pres-close">Close (Esc)</button>
+    </div>
+    <h3>Jump to</h3>
+    <div class="jump-grid">
+      <button type="button" class="btn" data-jump="welcome">0 · Welcome</button>
+      <button type="button" class="btn" data-jump="default-maria">1 · Maria: how it works today</button>
+      <button type="button" class="btn" data-jump="default-daniel">2 · Daniel: how it works today</button>
+      <button type="button" class="btn" data-jump="profile">3 · Access profile</button>
+      <button type="button" class="btn" data-jump="access">4 · Access-first Q1 (Maria)</button>
+      <button type="button" class="btn" data-jump="access-daniel">4 · Access-first Q1 (Daniel)</button>
+      <button type="button" class="btn" data-jump="check">5 · Access Check</button>
+      <button type="button" class="btn" data-jump="end">6 · End</button>
+      <button type="button" class="btn" data-jump="compare">Side-by-side compare</button>
+    </div>
+    <h3>Projector text size</h3>
+    <div class="scale-row">
+      <button type="button" class="btn" id="scale-down" aria-label="Smaller text">A−</button>
+      <output id="scale-out" aria-live="polite">100%</output>
+      <button type="button" class="btn" id="scale-up" aria-label="Larger text">A+</button>
+      <button type="button" class="btn" id="scale-reset">Reset size</button>
+    </div>
+    <h3>Showcase table</h3>
+    <label class="check-row"><input type="checkbox" id="kiosk"> Kiosk mode: return to the welcome screen after 90 seconds of no activity</label>
+    <p class="hint" style="margin-top:12px">Shortcuts: <kbd>P</kbd> opens this panel. <kbd>Esc</kbd> closes it.</p>
+  </div>
+</dialog>
+
+<!-- ==============================================================
+     SCREEN-READER SIMULATION OVERLAY
+     ============================================================== -->
+<div id="srsim" class="srsim" role="dialog" aria-modal="true" aria-labelledby="srsim-h" hidden>
+  <h2 id="srsim-h" tabindex="-1">Screen-reader view (simulated)</h2>
+  <p class="srsim-sub" id="srsim-sub">The screen is hidden. This is roughly what a screen reader announces, in order. Real screen readers vary.</p>
+  <ol class="srsim-lines" id="srsim-lines"></ol>
+  <div class="btn-row">
+    <button type="button" class="btn" id="srsim-replay">Replay</button>
+    <button type="button" class="btn btn-heat" id="srsim-switch">Hear the access-first version</button>
+    <button type="button" class="btn" id="srsim-close">Close (Esc)</button>
+  </div>
+</div>
+
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   STATE
+   ================================================================ */
+(function(){
+'use strict';
+
+var DEFAULTS = {es:true, read:true, cap:true, simple:true, sr:true, ways:true};
+var state = {persona:'maria', settings:Object.assign({},DEFAULTS), kiosk:false, scale:1};
+var timers = [];          // caption/video timers to clear on screen change
+var idleTimer = null;
+var params = new URLSearchParams(location.search);
+var EMBED = params.has('embed');
+var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function $(s,root){return (root||document).querySelector(s);}
+function $$(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s));}
+function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function announce(msg){var a=$('#announcer');a.textContent='';setTimeout(function(){a.textContent=msg;},50);}
+
+/* ================================================================
+   CONTENT
+   ================================================================ */
+// Video narration. {wrong|right} marks the REAL errors from our YouTube auto-caption test.
+var CAPTIONS_EN = [
+  'Plants make their own food through a process called photosynthesis.',
+  'Inside the cells of a leaf are small structures called chloroplasts.',
+  'Each chloroplast contains a green pigment called {chloro fill|chlorophyll}.',
+  '{Chloro fill|Chlorophyll} absorbs energy from sunlight.',
+  'The leaf takes in carbon dioxide through tiny openings called {stoma ta|stomata}.'
+];
+// Spanish captions (needs fluent review)
+var CAPTIONS_ES = [
+  'Las plantas producen su propio alimento mediante un proceso llamado fotosíntesis.',
+  'Dentro de las células de una hoja hay unas estructuras pequeñas llamadas cloroplastos.',
+  'Cada cloroplasto contiene un pigmento verde llamado clorofila.',
+  'La clorofila absorbe la energía de la luz solar.',
+  'La hoja toma dióxido de carbono a través de unas aberturas diminutas llamadas estomas.'
+];
+
+var TERMS = {
+  chlorophyll:{en:'chlorophyll',es:'clorofila',
+    den:'The green pigment in chloroplasts that absorbs energy from sunlight.',
+    des:'El pigmento verde de los cloroplastos que absorbe la energía de la luz solar.'},
+  chloroplast:{en:'chloroplast',es:'cloroplasto',
+    den:'A small structure in plant cells where photosynthesis happens.',
+    des:'Una estructura pequeña de las células vegetales donde ocurre la fotosíntesis.'},
+  stomata:{en:'stomata',es:'estomas',
+    den:'Tiny openings on a leaf that let carbon dioxide in and oxygen out.',
+    des:'Aberturas diminutas de la hoja que dejan entrar el dióxido de carbono y salir el oxígeno.'},
+  glucose:{en:'glucose',es:'glucosa',
+    den:'A sugar the plant makes and uses for energy and growth.',
+    des:'Un azúcar que la planta produce y usa para obtener energía y crecer.'},
+  co2:{en:'carbon dioxide',es:'dióxido de carbono',
+    den:'A gas in the air that plants take in to make glucose.',
+    des:'Un gas del aire que las plantas absorben para producir glucosa.'}
+};
+
+var FEEDBACK = {
+  a:{ok:false,en:'Not yet. Letting carbon dioxide in is the job of the stomata, the tiny openings in the leaf. Look at sentence 4 again: what does chlorophyll absorb?',
+      es:'Todavía no. Dejar entrar el dióxido de carbono es el trabajo de los estomas, las aberturas diminutas de la hoja. Vuelve a leer la oración 4: ¿qué absorbe la clorofila?'},
+  b:{ok:true,en:'Yes! Chlorophyll absorbs energy from sunlight. The chloroplast uses that energy to turn carbon dioxide and water into glucose.',
+      es:'¡Sí! La clorofila absorbe la energía de la luz solar. El cloroplasto usa esa energía para transformar el dióxido de carbono y el agua en glucosa.'},
+  c:{ok:false,en:'Not yet. The roots bring in the water. Chlorophyll does its job in the leaf, with light. Look at sentence 4 again.',
+      es:'Todavía no. Las raíces absorben el agua. La clorofila hace su trabajo en la hoja, con la luz. Vuelve a leer la oración 4.'},
+  d:{ok:false,en:'Not yet. Glucose is what the plant makes, and it uses glucose for energy and growth. What does chlorophyll capture to make that possible? Look at sentence 4.',
+      es:'Todavía no. La glucosa es lo que produce la planta, y la usa para obtener energía y crecer. ¿Qué capta la clorofila para que eso sea posible? Mira la oración 4.'}
+};
+var LEAF_FEEDBACK = {
+  chloroplast:{ok:true,en:'Yes! Chloroplasts hold chlorophyll, and chlorophyll captures the energy in sunlight.',
+    es:'¡Sí! Los cloroplastos contienen clorofila, y la clorofila capta la energía de la luz solar.'},
+  wall:{ok:false,en:'Not yet. The cell wall gives the cell its shape and support. Look for the small green ovals.',
+    es:'Todavía no. La pared celular le da forma y soporte a la célula. Busca los óvalos verdes pequeños.'},
+  nucleus:{ok:false,en:'Not yet. The nucleus holds the cell’s instructions (DNA). Look for the small green ovals.',
+    es:'Todavía no. El núcleo guarda las instrucciones de la célula (el ADN). Busca los óvalos verdes pequeños.'},
+  vacuole:{ok:false,en:'Not yet. The vacuole stores water. Look for the small green ovals.',
+    es:'Todavía no. La vacuola almacena agua. Busca los óvalos verdes pequeños.'}
+};
+var OPEN_FEEDBACK = {
+  good:{en:'Great answer! You explained that chlorophyll captures energy from light. Your teacher will read your full answer too.',
+        es:'¡Muy buena respuesta! Explicaste que la clorofila capta la energía de la luz. Tu maestra o maestro también leerá tu respuesta completa.'},
+  partial:{en:'Good start. Now add what chlorophyll takes in from the sun. Hint: look at sentence 4.',
+        es:'Buen comienzo. Ahora agrega qué toma la clorofila del sol. Pista: mira la oración 4.'},
+  empty:{en:'Write or say your answer first, in English or Spanish.',
+        es:'Primero escribe o di tu respuesta, en inglés o en español.'}
+};
+
+/* ================================================================
+   SCREENS
+   ================================================================ */
+var SCREENS = ['welcome','default-maria','default-daniel','profile','access','check','end','compare'];
+
+function show(id, opts){
+  opts = opts || {};
+  stopAll();
+  SCREENS.forEach(function(s){ $('#s-'+s).hidden = (s !== id); });
+  var sec = $('#s-'+id);
+  document.title = sec.getAttribute('data-title') + ' · Access-First Classroom';
+  if(id==='access') prepareAccess();
+  if(id==='default-daniel') drawBroken();
+  if(id==='compare') loadCompare();
+  window.scrollTo(0,0);
+  if(!opts.noFocus){ var h=sec.querySelector('h1'); if(h) h.focus({preventScroll:true}); }
+  state.screen = id;
+}
+
+function stopAll(){
+  clearTimers();
+  stopReadAloud();
+  stopRecognition();
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  resetVideo('dm'); resetVideo('af');
+}
+
+function go(target){
+  if(target==='access' || target==='profile' || target==='check' || target==='end'){ show(target); return; }
+  show(target);
+}
+
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-go]');
+  if(g){ go(g.getAttribute('data-go')); }
+});
+
+$$('.persona').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.persona = b.getAttribute('data-persona');
+    show(state.persona==='maria' ? 'default-maria' : 'default-daniel');
+  });
+});
+
+/* ================================================================
+   SIMULATED VIDEO + CAPTIONS
+   ================================================================ */
+function parseCap(line, mode){
+  // mode 'wrong' -> raw caption text, 'right' -> corrected text, 'marked' -> HTML with error marks
+  return line.replace(/\{([^|]+)\|([^}]+)\}/g, function(_,w,r){
+    if(mode==='wrong') return w;
+    if(mode==='right') return r;
+    return '<mark class="cap-err" title="Should be: '+r+'">'+w+'</mark>';
+  });
+}
+function resetVideo(prefix){
+  var p = $('#'+prefix+'-progress'); if(p){ p.style.transition='none'; p.style.width='0'; }
+  var b = $('#'+prefix+'-play'); if(b) b.hidden=false;
+}
+
+// Default tool: captions type out, then the real errors get highlighted.
+$('#dm-play').addEventListener('click', function(){
+  var cap = $('#dm-cap'), btn=this, prog=$('#dm-progress');
+  btn.hidden = true;
+  $('#dm-callout').hidden = true;
+  var total = CAPTIONS_EN.length * 3000;
+  prog.style.transition='none'; prog.style.width='0';
+  requestAnimationFrame(function(){ prog.style.transition='width '+total+'ms linear'; prog.style.width='100%'; });
+  var i = 0;
+  function nextLine(){
+    if(i >= CAPTIONS_EN.length){
+      $('#dm-callout').hidden = false;
+      btn.hidden = false; btn.setAttribute('aria-label','Replay lesson video');
+      return;
+    }
+    var raw = parseCap(CAPTIONS_EN[i],'wrong'), marked = parseCap(CAPTIONS_EN[i],'marked');
+    var span = document.createElement('span'); span.className='cap-line';
+    cap.innerHTML=''; cap.appendChild(span);
+    var hasErr = /\{/.test(CAPTIONS_EN[i]);
+    if(reducedMotion){ span.innerHTML = marked; later(function(){i++;nextLine();}, 3000); return; }
+    var c = 0;
+    (function type(){
+      c++; span.textContent = raw.slice(0,c);
+      if(c < raw.length){ later(type, 32); }
+      else { span.innerHTML = marked; later(function(){i++;nextLine();}, hasErr ? 1900 : 1100); }
+    })();
+  }
+  nextLine();
+});
+
+// Access-first: whole lines (better for screen readers), corrected terms.
+$('#af-play').addEventListener('click', function(){
+  var cap=$('#af-cap'), btn=this, prog=$('#af-progress');
+  btn.hidden = true;
+  var lang = state.settings.es ? $('#cap-lang').value : 'en';
+  var lines = lang==='es' ? CAPTIONS_ES : CAPTIONS_EN;
+  var total = lines.length*3200;
+  prog.style.transition='none'; prog.style.width='0';
+  requestAnimationFrame(function(){ prog.style.transition='width '+total+'ms linear'; prog.style.width='100%'; });
+  var i=0;
+  function nextLine(){
+    if(i>=lines.length){ btn.hidden=false; btn.setAttribute('aria-label','Replay lesson video'); return; }
+    var text;
+    if(lang==='es'){ text = lines[i]; }
+    else { text = state.settings.cap ? parseCap(lines[i],'right') : parseCap(lines[i],'wrong'); }
+    cap.innerHTML='';
+    var s=document.createElement('span'); s.textContent=text;
+    if(lang==='es'){ s.lang='es'; s.setAttribute('data-needs-review','es'); }
+    cap.appendChild(s);
+    i++; later(nextLine, 3200);
+  }
+  nextLine();
+});
+
+/* ================================================================
+   ACCESS PROFILE
+   ================================================================ */
+$$('input.sw').forEach(function(sw){
+  sw.addEventListener('change', function(){
+    state.settings[sw.getAttribute('data-setting')] = sw.checked;
+    syncSwitchLabels(); applySettings();
+  });
+});
+function syncSwitchLabels(){
+  $$('input.sw').forEach(function(sw){
+    sw.checked = !!state.settings[sw.getAttribute('data-setting')];
+    sw.parentNode.querySelector('.sw-state').textContent = sw.checked ? 'On' : 'Off';
+  });
+}
+function applySettings(){
+  var a = $('#s-access'), s = state.settings;
+  a.classList.toggle('no-es', !s.es);
+  a.classList.toggle('no-read', !s.read);
+  a.classList.toggle('no-sr', !s.sr);
+  a.classList.toggle('no-ways', !s.ways);
+  a.classList.toggle('simple', s.simple);
+  $('#s-profile').classList.toggle('no-es', !s.es);
+  $('#cap-badge').hidden = !s.cap;
+  $('#cap-raw').hidden = s.cap;
+  if(!s.ways) selectTab($('#tab-mc'), false);
+  if(!s.es){ $('#cap-lang').value='en'; }
+}
+// "no-es" also hides Spanish on the profile heading
+(function(){ var st=document.createElement('style'); st.textContent='#s-profile.no-es [data-es]{display:none!important}'; document.head.appendChild(st); })();
+
+function prepareAccess(){
+  var d = state.persona==='daniel';
+  $('#persona-tag').textContent = d ? "Daniel's view · screen-reader mode on" : "Maria's view";
+  applySettings();
+}
+
+/* ================================================================
+   VOCABULARY CHIPS
+   ================================================================ */
+$$('.chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var open = chip.getAttribute('aria-expanded')==='true';
+    $$('.chip').forEach(function(c){c.setAttribute('aria-expanded','false');});
+    var box = $('#wordhelp');
+    if(open){ box.hidden=true; box.innerHTML=''; return; }
+    chip.setAttribute('aria-expanded','true');
+    var t = TERMS[chip.getAttribute('data-term')];
+    var html = '<p><strong>'+t.en+':</strong> '+t.den+'</p>';
+    if(state.settings.es) html += '<p lang="es" data-needs-review="es"><strong>'+t.es+':</strong> '+t.des+'</p>';
+    box.innerHTML = html; box.hidden=false;
+  });
+});
+
+/* ================================================================
+   READ ALOUD (Web Speech API: speechSynthesis)
+   ================================================================ */
+var ra = {playing:false, idx:0};
+var hasTTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+function pickVoice(lang){
+  if(!hasTTS) return null;
+  var vs = speechSynthesis.getVoices();
+  var exact = vs.filter(function(v){return v.lang && v.lang.replace('_','-').toLowerCase()===lang.toLowerCase();});
+  if(exact.length) return exact[0];
+  var base = lang.slice(0,2).toLowerCase();
+  var near = vs.filter(function(v){return v.lang && v.lang.toLowerCase().indexOf(base)===0;});
+  return near[0] || null;
+}
+if(hasTTS){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){}; }
+
+function sentences(lang){
+  var col = lang.indexOf('es')===0 ? '.col-es' : '.col-en';
+  return $$(col+' .s');
+}
+function clearHighlight(){ $$('.s.speaking').forEach(function(s){s.classList.remove('speaking');}); }
+function stopReadAloud(){
+  ra.playing=false; clearHighlight();
+  var b=$('#ra-play'); if(b){ b.textContent='▶ Play'; b.setAttribute('aria-pressed','false'); }
+}
+function speakFrom(i){
+  var lang = $('#ra-lang').value, list = sentences(lang);
+  if(i >= list.length){ stopReadAloud(); ra.idx=0; return; }
+  clearHighlight(); list[i].classList.add('speaking');
+  if(!reducedMotion) list[i].scrollIntoView({block:'nearest'});
+  var u = new SpeechSynthesisUtterance(list[i].textContent);
+  u.lang = lang; u.rate = parseFloat($('#ra-rate').value);
+  var v = pickVoice(lang); if(v) u.voice = v;
+  u.onend = function(){ if(ra.playing){ ra.idx = i+1; speakFrom(i+1); } };
+  u.onerror = function(){ if(ra.playing){ stopReadAloud(); } };
+  speechSynthesis.speak(u);
+}
+$('#ra-play').addEventListener('click', function(){
+  var msg=$('#ra-msg');
+  if(!hasTTS){ msg.textContent='Read-aloud is not available in this browser. Try Chrome or Safari.'; return; }
+  if(ra.playing){ // pause: stop after remembering position
+    ra.playing=false; speechSynthesis.cancel();
+    this.textContent='▶ Resume'; this.setAttribute('aria-pressed','false'); return;
+  }
+  var lang=$('#ra-lang').value;
+  if(lang.indexOf('es')===0 && !pickVoice(lang)){
+    msg.textContent='No Spanish voice is installed on this device. On a Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices. Reading with the default voice for now.';
+  } else { msg.textContent=''; }
+  ra.playing=true; this.textContent='❚❚ Pause'; this.setAttribute('aria-pressed','true');
+  speechSynthesis.cancel(); speakFrom(ra.idx);
+});
+['#ra-lang','#ra-rate'].forEach(function(sel){
+  $(sel).addEventListener('change', function(){
+    var was=ra.playing; speechSynthesis.cancel(); ra.playing=false; clearHighlight();
+    if(sel==='#ra-lang') ra.idx=0;
+    if(was){ ra.playing=true; speakFrom(ra.idx); } else stopReadAloud();
+  });
+});
+
+/* ================================================================
+   WAYS TO ANSWER: accessible tabs
+   ================================================================ */
+var tabs = $$('[role="tab"]');
+function selectTab(tab, focus){
+  tabs.forEach(function(t){
+    var on = t===tab;
+    t.setAttribute('aria-selected', on?'true':'false');
+    t.tabIndex = on?0:-1;
+    $('#'+t.getAttribute('aria-controls')).hidden = !on;
+  });
+  if(focus) tab.focus();
+}
+tabs.forEach(function(t,i){
+  t.addEventListener('click', function(){ selectTab(t,false); });
+  t.addEventListener('keydown', function(e){
+    var n=null;
+    if(e.key==='ArrowRight') n=tabs[(i+1)%tabs.length];
+    if(e.key==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+    if(e.key==='Home') n=tabs[0];
+    if(e.key==='End') n=tabs[tabs.length-1];
+    if(n){ e.preventDefault(); selectTab(n,true); }
+  });
+});
+
+function showFeedback(fb){
+  var box=$('#feedback');
+  box.className='feedback '+(fb.ok?'good':'try');
+  var html='<p>'+fb.en+'</p>';
+  if(state.settings.es && fb.es) html+='<p lang="es" data-needs-review="es">'+fb.es+'</p>';
+  box.innerHTML=html;
+}
+
+// (a) multiple choice
+$('#mc-check').addEventListener('click', function(){
+  var c=$('input[name="q1"]:checked');
+  if(!c){ showFeedback({ok:false,en:'Pick one answer first.',es:'Primero elige una respuesta.'}); return; }
+  showFeedback(FEEDBACK[c.value]);
+});
+
+// (b) typed, English or Spanish
+function judgeOpen(text){
+  var t=(text||'').toLowerCase();
+  if(!t.trim()) return Object.assign({ok:false},OPEN_FEEDBACK.empty);
+  if(/(sun|light|energ|luz|solar)/.test(t)) return Object.assign({ok:true},OPEN_FEEDBACK.good);
+  return Object.assign({ok:false},OPEN_FEEDBACK.partial);
+}
+$('#type-check').addEventListener('click', function(){ showFeedback(judgeOpen($('#type-answer').value)); });
+
+// (c) speak: webkitSpeechRecognition where supported, otherwise a labeled demo
+var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+var rec=null;
+$('#speak-support').textContent = Rec
+  ? 'Uses your browser’s speech recognition. Some browsers send audio to an online service to turn it into text.'
+  : 'Speech input demo: this browser has no speech recognition, so the button fills in a sample answer.';
+function stopRecognition(){ if(rec){ try{rec.abort();}catch(e){} rec=null; } var b=$('#speak-start'); if(b) b.textContent='🎤 Start speaking'; }
+$('#speak-start').addEventListener('click', function(){
+  var btn=this, out=$('#speak-answer'), lang=$('#speak-lang').value;
+  if(!Rec || !navigator.onLine){
+    out.value = lang.indexOf('es')===0 ? 'Absorbe la energía de la luz del sol.' : 'It absorbs energy from sunlight.';
+    if(lang.indexOf('es')===0){ out.lang='es'; } else { out.removeAttribute('lang'); }
+    $('#speak-support').textContent='Speech input demo: sample answer filled in (no microphone used).';
+    showFeedback(judgeOpen(out.value)); return;
+  }
+  if(rec){ stopRecognition(); return; }
+  rec = new Rec(); rec.lang=lang; rec.interimResults=true; rec.maxAlternatives=1;
+  btn.textContent='■ Stop';
+  rec.onresult=function(e){
+    var txt=''; for(var i=0;i<e.results.length;i++){ txt+=e.results[i][0].transcript; }
+    out.value=txt;
+    if(e.results[e.results.length-1].isFinal){ showFeedback(judgeOpen(txt)); }
+  };
+  rec.onerror=function(e){ $('#speak-support').textContent='Speech input did not work here ('+e.error+'). You can type your answer instead.'; stopRecognition(); };
+  rec.onend=function(){ rec=null; btn.textContent='🎤 Start speaking'; };
+  try{ rec.start(); }catch(err){ stopRecognition(); }
+});
+$('#speak-check').addEventListener('click', function(){ showFeedback(judgeOpen($('#speak-answer').value)); });
+
+// (d) label the leaf: buttons (keyboard) and the diagram (mouse) both work
+function pickPart(part){
+  $$('.part-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-part')===part?'true':'false'); });
+  $$('.leaf-svg .part').forEach(function(g){ g.classList.toggle('picked', g.getAttribute('data-part')===part); });
+  showFeedback(LEAF_FEEDBACK[part]);
+}
+$$('.part-btn').forEach(function(b){ b.addEventListener('click', function(){ pickPart(b.getAttribute('data-part')); }); });
+$$('.leaf-svg .part').forEach(function(g){ g.addEventListener('click', function(e){ e.stopPropagation(); pickPart(g.getAttribute('data-part')); }); });
+
+/* ================================================================
+   DANIEL'S DEFAULT: the INTENTIONALLY INACCESSIBLE canvas
+   ================================================================ */
+var broken = {sel:-1, rects:[]};
+function wrap(ctx, text, x, y, maxW, lh){
+  var words=text.split(' '), line='';
+  for(var i=0;i<words.length;i++){
+    var test=line+words[i]+' ';
+    if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,y); line=words[i]+' '; y+=lh; }
+    else line=test;
+  }
+  ctx.fillText(line,x,y); return y+lh;
+}
+function drawBroken(){
+  var c=$('#broken-canvas'); if(!c) return;
+  var ctx=c.getContext('2d'), W=c.width;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,c.height);
+  ctx.fillStyle='#A3A3A3'; ctx.font='600 15px '+getComputedStyle(document.body).fontFamily;
+  ctx.fillText('BIOLOGY 9 · UNIT 4 · LESSON 2',32,42);
+  ctx.fillStyle='#2E2A4F'; ctx.font='700 26px '+getComputedStyle(document.body).fontFamily;
+  ctx.fillText('Photosynthesis',32,78);
+  ctx.fillStyle='#9A9A9A'; ctx.font='16px '+getComputedStyle(document.body).fontFamily;
+  var y=wrap(ctx,'Plants make their own food through a process called photosynthesis. Inside the cells of a leaf are small structures called chloroplasts. Each chloroplast contains a green pigment called chlorophyll. Chlorophyll absorbs energy from sunlight. The leaf also takes in carbon dioxide from the air through tiny openings called stomata, and the roots bring in water from the soil.',32,112,W-64,22);
+  ctx.fillStyle='#2E2A4F'; ctx.font='700 21px '+getComputedStyle(document.body).fontFamily;
+  y+=14; ctx.fillText('Q1. What does chlorophyll do in a leaf?',32,y); y+=22;
+  var opts=['A. It lets carbon dioxide into the leaf.','B. It absorbs energy from sunlight.','C. It carries water up from the roots.','D. It stores glucose for the winter.'];
+  broken.rects=[];
+  ctx.font='17px '+getComputedStyle(document.body).fontFamily;
+  opts.forEach(function(o,i){
+    var col=i%2, row=Math.floor(i/2), bw=(W-64-16)/2, bx=32+col*(bw+16), by=y+row*62;
+    ctx.fillStyle = broken.sel===i ? '#EDE9FF' : '#F7F6FB';
+    ctx.strokeStyle = broken.sel===i ? '#5B4BF5' : '#E2DEF5'; ctx.lineWidth=2;
+    roundRect(ctx,bx,by,bw,50,10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#4B4770'; ctx.fillText(o,bx+16,by+31);
+    broken.rects.push([bx,by,bw,50]);
+  });
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+$('#broken-canvas').addEventListener('click', function(e){
+  var r=this.getBoundingClientRect(), sx=this.width/r.width, sy=this.height/r.height;
+  var x=(e.clientX-r.left)*sx, y=(e.clientY-r.top)*sy;
+  broken.rects.forEach(function(b,i){ if(x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]) broken.sel=i; });
+  drawBroken();
+});
+$('#dd-submit').addEventListener('click', function(){ $('#dd-toast').textContent = broken.sel<0 ? 'Select an answer' : 'Submitted'; });
+$('#dm-submit').addEventListener('click', function(){ $('#dm-toast').textContent = ' Response recorded.'; });
+
+/* ================================================================
+   SCREEN-READER SIMULATION
+   ================================================================ */
+var SR_DEFAULT = [
+  {say:'Web content.'},
+  {say:'button'},
+  {say:'button'},
+  {say:'button'},
+  {show:'[Silence. The lesson and Question 1 are drawn as a picture with no description. There is nothing to read.]', silent:true},
+  {say:'End of web content.'}
+];
+function srAccessLines(){
+  var es = state.settings.es;
+  var L = [
+    {say:'Heading level 1: Question 1: Photosynthesis.'},
+    {say:'Link: Skip to the question.'},
+    {say:'Heading level 2: Watch the lesson. Button: Play lesson video with captions.'},
+    {say:'Heading level 2: Read the passage.'},
+    {say:'Plants make their own food through a process called photosynthesis. Inside the cells of a leaf are small structures called chloroplasts.'},
+    {say:'Heading level 2: Question 1.'},
+    {say:'What does chlorophyll do in a leaf?'}
+  ];
+  if(es) L.push({say:'¿Qué hace la clorofila en una hoja?', lang:'es-US'});
+  L.push({say:'Tab: Choose an answer, selected, 1 of 4.'});
+  L.push({say:'Radio button, not checked: A. It lets carbon dioxide into the leaf. 1 of 4.'});
+  L.push({say:'Radio button, not checked: B. It absorbs energy from sunlight. 2 of 4.'});
+  L.push({say:'Button: Check my answer.'});
+  return L;
+}
+var sim = {mode:'default', run:0, lastFocus:null};
+function openSim(mode){
+  sim.mode=mode; sim.lastFocus=document.activeElement;
+  stopAll();
+  $('#srsim').hidden=false;
+  $('#srsim-switch').hidden = (mode!=='default');
+  $('#srsim-h').textContent = mode==='default' ? 'Screen-reader view (simulated): how it works today' : 'Screen-reader view (simulated): access-first version';
+  $('#srsim-h').focus();
+  playSim();
+}
+function closeSim(){
+  sim.run++; if(hasTTS) speechSynthesis.cancel();
+  $('#srsim').hidden=true;
+  if(sim.lastFocus && sim.lastFocus.focus) sim.lastFocus.focus();
+}
+function playSim(){
+  var run=++sim.run, list=$('#srsim-lines'); list.innerHTML='';
+  if(hasTTS) speechSynthesis.cancel();
+  var lines = sim.mode==='default' ? SR_DEFAULT : srAccessLines();
+  var i=0;
+  function next(){
+    if(run!==sim.run || i>=lines.length) return;
+    var ln=lines[i++], li=document.createElement('li');
+    if(ln.silent){ li.className='silence'; li.textContent=ln.show; list.appendChild(li); later(next, 2600); return; }
+    li.textContent='“'+ln.say+'”'; if(ln.lang){ li.lang='es'; li.setAttribute('data-needs-review','es'); }
+    list.appendChild(li);
+    if(hasTTS){
+      var u=new SpeechSynthesisUtterance(ln.say); u.lang=ln.lang||'en-US'; u.rate=1.05;
+      var v=pickVoice(u.lang); if(v) u.voice=v;
+      var done=false; var fin=function(){ if(done) return; done=true; later(next, 250); };
+      u.onend=fin; u.onerror=fin;
+      speechSynthesis.speak(u);
+      later(fin, 1200 + ln.say.length*90); // safety net if a voice never fires onend
+    } else { later(next, 900 + ln.say.length*35); }
+  }
+  next();
+}
+$('#dd-sim').addEventListener('click', function(){ openSim('default'); });
+$('#af-sim').addEventListener('click', function(){ openSim('access'); });
+$('#srsim-replay').addEventListener('click', playSim);
+$('#srsim-switch').addEventListener('click', function(){ sim.mode='access'; this.hidden=true; $('#srsim-h').textContent='Screen-reader view (simulated): access-first version'; playSim(); });
+$('#srsim-close').addEventListener('click', closeSim);
+$('#srsim').addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ e.preventDefault(); closeSim(); return; }
+  if(e.key==='Tab'){ // keep focus inside the overlay
+    var f=$$('#srsim button:not([hidden]), #srsim [tabindex="-1"]');
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ================================================================
+   PRESENTER CONTROLS, COMPARE, SCALE, KIOSK, RESET
+   ================================================================ */
+var dlg=$('#presenter');
+function openPresenter(){ if(!dlg.open){ dlg.showModal(); } }
+$('#btn-presenter').addEventListener('click', openPresenter);
+$('#pres-close').addEventListener('click', function(){ dlg.close(); });
+$$('[data-jump]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var j=b.getAttribute('data-jump');
+    dlg.close();
+    if(j==='access-daniel'){ state.persona='daniel'; show('access'); return; }
+    if(j==='access' || j==='default-maria'){ state.persona='maria'; }
+    if(j==='default-daniel'){ state.persona='daniel'; }
+    show(j);
+  });
+});
+$('#pres-reset').addEventListener('click', function(){ dlg.close(); resetAll(); });
+
+function setScale(v){
+  state.scale = Math.max(0.8, Math.min(2, Math.round(v*100)/100));
+  document.documentElement.style.setProperty('--scale', state.scale);
+  $('#scale-out').textContent = Math.round(state.scale*100)+'%';
+}
+$('#scale-up').addEventListener('click', function(){ setScale(state.scale+0.1); });
+$('#scale-down').addEventListener('click', function(){ setScale(state.scale-0.1); });
+$('#scale-reset').addEventListener('click', function(){ document.documentElement.style.removeProperty('--scale'); state.scale=1; $('#scale-out').textContent='100%'; });
+
+function loadCompare(){
+  var base = location.href.split('?')[0].split('#')[0];
+  var sc = '&scale='+state.scale;
+  $('#cmp-left').src  = base+'?embed=1&screen=default-maria&persona=maria'+sc;
+  $('#cmp-right').src = base+'?embed=1&screen=access&persona=maria'+sc;
+}
+
+function setKiosk(on){
+  state.kiosk=on; $('#kiosk').checked=on;
+  bumpIdle();
+}
+$('#kiosk').addEventListener('change', function(){ setKiosk(this.checked); });
+function bumpIdle(){
+  clearTimeout(idleTimer);
+  if(!state.kiosk) return;
+  idleTimer=setTimeout(function(){ if(state.screen!=='welcome') resetAll(); else bumpIdle(); }, 90000);
+}
+['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){ document.addEventListener(ev, bumpIdle, {passive:true}); });
+
+function resetAll(){
+  stopAll();
+  if(dlg.open) dlg.close();
+  if(!$('#srsim').hidden){ sim.run++; $('#srsim').hidden=true; }
+  state.persona='maria';
+  state.settings = Object.assign({},DEFAULTS);
+  syncSwitchLabels(); applySettings();
+  $$('input[name="share"]').forEach(function(r){ r.checked = r.value==='me'; });
+  $$('input[name="q1"]').forEach(function(r){ r.checked=false; });
+  ['#type-answer','#speak-answer','#dm-answer'].forEach(function(s){ $(s).value=''; });
+  $('#feedback').innerHTML=''; $('#feedback').className='feedback';
+  $('#dm-cap').innerHTML=''; $('#dm-callout').hidden=true; $('#dm-toast').textContent='';
+  $('#af-cap').innerHTML='<span class="cap-placeholder">Captions appear here when the video plays.</span>';
+  $('#wordhelp').hidden=true; $('#wordhelp').innerHTML='';
+  $$('.chip').forEach(function(c){c.setAttribute('aria-expanded','false');});
+  $$('.part-btn').forEach(function(b){b.setAttribute('aria-pressed','false');});
+  $$('.leaf-svg .part').forEach(function(g){g.classList.remove('picked');});
+  $('#ra-lang').value='en-US'; $('#ra-rate').value='1'; $('#ra-msg').textContent=''; ra.idx=0;
+  $('#cap-lang').value='en';
+  $$('details').forEach(function(d){d.open=false;});
+  selectTab($('#tab-mc'), false);
+  broken.sel=-1; $('#dd-toast').textContent='';
+  show('welcome');
+  announce('Ready for the next visitor.');
+}
+$('#btn-startover').addEventListener('click', resetAll);
+$('#btn-startover-top').addEventListener('click', resetAll);
+
+// P toggles presenter controls (not while typing)
+document.addEventListener('keydown', function(e){
+  if(EMBED) return;
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable) return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==='p'||e.key==='P'){ e.preventDefault(); if(dlg.open) dlg.close(); else openPresenter(); }
+});
+
+/* ================================================================
+   START-UP (URL params)
+   ================================================================ */
+if(EMBED){ document.body.classList.add('embed'); }
+if(params.get('scale')){ setScale(parseFloat(params.get('scale'))||1); }
+if(params.get('persona')==='daniel'){ state.persona='daniel'; }
+syncSwitchLabels(); applySettings();
+var startScreen = params.get('screen');
+show(SCREENS.indexOf(startScreen)>=0 ? startScreen : 'welcome', {noFocus:true});
+if(params.get('kiosk')==='1'){ setKiosk(true); }
+})();
+</script>
+</body>
+</html>

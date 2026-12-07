@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!--
+  THE ACCESS CHECK — one-page take-home checklist
+  The Heat · TLPL 267 · University of Maryland · Fall 2026
+
+  PRINTING
+    Standard: Print → US Letter, Margins "Default", Scale 100%, two-sided.
+              Page 1 = English, Page 2 = Spanish.
+    Large print (18pt+): open checklist.html?large=1 and print.
+              This version runs to several pages per language.
+  SPANISH: everything under <section lang="es"> carries
+  data-needs-review="es". A fluent speaker must review it before printing.
+  ".team-note" boxes are instructions for our team. They show on screen
+  and are hidden when printed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Access Check · Checklist</title>
+<style>
+:root{
+  --heat:#B93815; --heat-dark:#8A2A10; --heat-tint:#FCEDE6;
+  --ink:#1A1A1A; --muted:#3F3F3F; --line:#BDB6AA; --bg:#FBFAF7; --focus:#0B57D0;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;background:#E9E6E0;color:var(--ink);font-family:var(--font);line-height:1.4;}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);}
+.toolbar a,.toolbar button{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;}
+.toolbar .primary{background:var(--heat);border-color:var(--heat);color:#fff;}
+
+/* ---------- The "sheet" (one US Letter page) ---------- */
+.sheet{width:8.5in;min-height:11in;margin:24px auto;background:#fff;padding:.36in .45in .3in;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:8.3pt;line-height:1.32;display:flex;flex-direction:column;}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid var(--heat);padding-bottom:6px;margin-bottom:8px;}
+.head h1{font-size:17.5pt;line-height:1.1;margin:0 0 3px;letter-spacing:-.01em;}
+.head h1 .sub{display:block;font-size:11.5pt;font-weight:600;color:var(--muted);margin-top:2px;}
+.aud{margin:0;font-weight:700;color:var(--heat-dark);font-size:9.5pt;}
+.brandmark{flex:none;text-align:right;font-size:8pt;color:var(--muted);}
+.brandmark b{display:block;color:var(--heat-dark);font-size:10pt;}
+.howto{margin:0 0 7px;font-size:8.6pt;}
+.qs{list-style:none;margin:0;padding:0;}
+.q,.qhead{display:grid;grid-template-columns:20px minmax(0,1fr) 34px 34px 52px;gap:0 6px;align-items:center;}
+.q{break-inside:avoid;border-top:1px solid var(--line);padding:4px 0;}
+.q:last-child{border-bottom:1px solid var(--line);}
+.qhead{font-size:7.6pt;font-weight:800;text-align:center;line-height:1.1;padding-bottom:2px;}
+.num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--heat);color:#fff;font-size:8pt;font-weight:800;}
+.qt{margin:0;}
+.qq{font-weight:700;}
+.qq b{color:var(--heat-dark);}
+.hint{color:var(--muted);}
+.hint b{color:var(--ink);font-weight:700;}
+.cells{display:contents;}
+.cell{display:grid;place-items:center;min-height:24px;cursor:pointer;}
+.cell input{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:2px;margin:0;cursor:pointer;}
+.cell input:checked{background:var(--ink);box-shadow:inset 0 0 0 2px #fff;}
+.boxes{display:grid;grid-template-columns:.85fr 1.3fr 1.3fr;gap:.16in;margin-top:4px;}
+.box{border:2px solid var(--ink);border-radius:8px;padding:6px 9px;}
+.box h2{font-size:10pt;margin:0 0 3px;}
+.box p{margin:0 0 3px;}
+.box ul{margin:0;padding-left:14px;}
+.box li{margin-bottom:2px;}
+.example{background:var(--heat-tint);border-color:var(--heat);}
+.example .cap{font-family:ui-monospace,Menlo,Consolas,monospace;background:#111;color:#fff;padding:0 4px;border-radius:3px;}
+.fail{font-weight:800;color:#A3271A;}
+.gt-slot{border:1.5px dashed var(--heat-dark);background:#fff;padding:3px 6px;margin-top:3px;border-radius:5px;}
+.team-note{font-size:8pt;background:#FFF8C5;border:1px solid #C9A400;border-radius:5px;padding:3px 6px;margin-top:3px;}
+.foot{margin-top:auto;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:7.8pt;color:var(--muted);}
+.foot em{font-style:normal;font-weight:700;color:var(--ink);}
+
+/* ---------- Large print ---------- */
+body.large .sheet{font-size:18pt;width:auto;max-width:8.5in;min-height:0;padding:.5in;}
+body.large .head{flex-direction:column;}
+body.large .head h1{font-size:28pt;}
+body.large .head h1 .sub{font-size:20pt;}
+body.large .aud,body.large .brandmark,body.large .brandmark b,body.large .howto,body.large .foot{font-size:18pt;}
+body.large .num{width:30px;height:30px;font-size:16pt;}
+body.large .q,body.large .qhead{grid-template-columns:34px minmax(0,1fr) 70px 70px 90px;}
+body.large .qhead{font-size:16pt;}
+body.large .cell input{width:26px;height:26px;}
+body.large .q{padding:12px 0;}
+body.large .boxes{grid-template-columns:1fr;}
+body.large .box h2{font-size:21pt;}
+body.large .team-note{font-size:14pt;}
+body.large .foot{flex-direction:column;}
+
+@media screen and (max-width:860px){
+  .sheet{width:auto;margin:12px;padding:20px 16px;min-height:0;font-size:12pt;}
+  .boxes{grid-template-columns:1fr;}
+  .q,.qhead{grid-template-columns:24px minmax(0,1fr) 40px 40px 52px;}
+  .head{flex-direction:column;}
+}
+
+@page{size:letter;margin:0;}
+@media print{
+  body{background:#fff;}
+  .toolbar,.team-note{display:none!important;}
+  .sheet{margin:0;box-shadow:none;width:8.5in;height:11in;min-height:0;overflow:hidden;page-break-after:always;break-after:page;}
+  .sheet:last-of-type{page-break-after:auto;break-after:auto;}
+  body.large .sheet{height:auto;overflow:visible;width:8.5in;max-width:none;}
+  body.large .q,body.large .box{break-inside:avoid;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+@media print{ body.large{} }
+</style>
+</head>
+<body>
+<nav class="toolbar" aria-label="Checklist options">
+  <button type="button" class="primary" onclick="window.print()">Print</button>
+  <a id="lp-link" href="?large=1">Large print version</a>
+  <a href="#es" lang="es" data-needs-review="es">Versión en español</a>
+  <a href="index.html">Back to the prototype</a>
+</nav>
+
+<main>
+<!-- ================= FRONT: ENGLISH ================= -->
+<article class="sheet" aria-labelledby="t-en">
+  <header class="head">
+    <div>
+      <h1 id="t-en">The Access Check <span class="sub">10 questions to ask before your school adopts an AI learning tool</span></h1>
+      <p class="aud">For teachers, parents, students, and school board members.</p>
+    </div>
+    <div class="brandmark"><b>The Heat</b>TLPL 267 · UMD</div>
+  </header>
+  <p class="howto">Test the tool on <b>real class material</b>, not the vendor's demo. Mark each question. Every "No" or "Not sure" goes on the fix list for the vendor.</p>
+
+  <div class="qhead" aria-hidden="true"><span></span><span></span><span>Yes</span><span>No</span><span>Not sure</span></div>
+  <ol class="qs">
+    <li class="q"><span class="num" aria-hidden="true">1</span><p class="qt" id="en1-t"><span class="visually-hidden">Question 1. </span><span class="qq">Can a student who uses a <b>screen reader</b> complete a full assignment?</span> <span class="hint"><b>2‑minute check:</b> Turn on VoiceOver (Cmd+F5 on Mac) or NVDA (Windows). Try to answer one question without looking.</span></p><div class="cells" role="radiogroup" aria-labelledby="en1-t"><label class="cell"><input type="radio" name="en1" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en1" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en1" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">2</span><p class="qt" id="en2-t"><span class="visually-hidden">Question 2. </span><span class="qq">Does it work with a <b>keyboard only</b>, no mouse?</span> <span class="hint"><b>2‑minute check:</b> Put the mouse away. Use Tab, Shift+Tab, Enter, and the arrow keys to finish one question. Can you always see where you are?</span></p><div class="cells" role="radiogroup" aria-labelledby="en2-t"><label class="cell"><input type="radio" name="en2" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en2" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en2" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">3</span><p class="qt" id="en3-t"><span class="visually-hidden">Question 3. </span><span class="qq">Are <b>captions accurate on subject vocabulary</b>?</span> <span class="hint"><b>2‑minute check:</b> Read a real passage with 3 technical terms aloud and look at the captions. Are the terms right?</span></p><div class="cells" role="radiogroup" aria-labelledby="en3-t"><label class="cell"><input type="radio" name="en3" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en3" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en3" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">4</span><p class="qt" id="en4-t"><span class="visually-hidden">Question 4. </span><span class="qq">Does it work in the <b>top home languages</b> at our school, and does the translation keep the <b>subject terms</b> correct?</span> <span class="hint"><b>2‑minute check:</b> Switch to a home language. Ask a fluent speaker to check 3 subject terms.</span></p><div class="cells" role="radiogroup" aria-labelledby="en4-t"><label class="cell"><input type="radio" name="en4" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en4" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en4" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">5</span><p class="qt" id="en5-t"><span class="visually-hidden">Question 5. </span><span class="qq">Can students <b>listen</b> (read-aloud) as well as read?</span> <span class="hint"><b>2‑minute check:</b> Find read-aloud. Does it read the question and the answer choices, in more than one language?</span></p><div class="cells" role="radiogroup" aria-labelledby="en5-t"><label class="cell"><input type="radio" name="en5" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en5" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en5" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">6</span><p class="qt" id="en6-t"><span class="visually-hidden">Question 6. </span><span class="qq">Can students <b>show what they know more than one way</b> (speak, type, choose, draw or label)?</span> <span class="hint"><b>2‑minute check:</b> Count the ways to answer one question. One isn't enough.</span></p><div class="cells" role="radiogroup" aria-labelledby="en6-t"><label class="cell"><input type="radio" name="en6" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en6" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en6" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">7</span><p class="qt" id="en7-t"><span class="visually-hidden">Question 7. </span><span class="qq">Are access features <b>on for everyone by default</b>, with no diagnosis or IEP required?</span> <span class="hint"><b>2‑minute check:</b> Log in as a regular student. Are captions and read-aloud already on, or hidden behind a request?</span></p><div class="cells" role="radiogroup" aria-labelledby="en7-t"><label class="cell"><input type="radio" name="en7" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en7" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en7" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">8</span><p class="qt" id="en8-t"><span class="visually-hidden">Question 8. </span><span class="qq"><b>What student data does it collect</b>, where does it go, and <b>who can see a student's accommodations</b>? Can a student keep their settings private?</span> <span class="hint"><b>2‑minute check:</b> Search the privacy policy for "disability," "accommodation," and "third parties." Ask who can see a student's settings.</span></p><div class="cells" role="radiogroup" aria-labelledby="en8-t"><label class="cell"><input type="radio" name="en8" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en8" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en8" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">9</span><p class="qt" id="en9-t"><span class="visually-hidden">Question 9. </span><span class="qq">Is there a <b>human check</b> where accuracy matters (subject vocabulary, IEP accommodations)?</span> <span class="hint"><b>2‑minute check:</b> Ask who reviews AI translations and captions before students see them, and who makes sure IEP accommodations are followed.</span></p><div class="cells" role="radiogroup" aria-labelledby="en9-t"><label class="cell"><input type="radio" name="en9" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en9" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en9" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">10</span><p class="qt" id="en10-t"><span class="visually-hidden">Question 10. </span><span class="qq"><b>If it fails:</b> what's the human alternative for students, and what's our specific fix list for the vendor?</span> <span class="hint"><b>2‑minute check:</b> Turn each "No" into a fix for the vendor. Name the person who supports students until it's fixed.</span></p><div class="cells" role="radiogroup" aria-labelledby="en10-t"><label class="cell"><input type="radio" name="en10" value="yes"><span class="visually-hidden">Yes</span></label><label class="cell"><input type="radio" name="en10" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="en10" value="unsure"><span class="visually-hidden">Not sure</span></label></div></li>
+  </ol>
+
+  <div class="boxes">
+    <section class="box" aria-labelledby="who-en">
+      <h2 id="who-en">Who should run this check?</h2>
+      <p>Students who use accommodations or are learning English, <b>paid or given credit</b> for their time, plus resource and ESOL teachers.</p>
+      <p>Keep it short: one class period, one real assignment. <b>Funded by the district or the vendor</b>, not by teachers' free time.</p>
+    </section>
+    <section class="box" aria-labelledby="vendor-en">
+      <h2 id="vendor-en">Questions to ask the vendor</h2>
+      <ul>
+        <li>Have you tested this with screen readers (VoiceOver, NVDA, JAWS) on real assignments? Can we see the results?</li>
+        <li>How accurate are your captions and translations on subject vocabulary? How can a teacher correct a term?</li>
+        <li>Which languages are fully supported, including the interface, read-aloud, and answering?</li>
+        <li>Who can see a student's accommodation settings? Do you share that data or use it to train AI?</li>
+        <li>If we send you a fix list, when will it be fixed, and what happens to students until then?</li>
+      </ul>
+    </section>
+    <section class="box example" aria-labelledby="ex-en">
+      <h2 id="ex-en">Worked example: we tried it</h2>
+      <p><b>Question 3.</b> We ran YouTube auto-captions on a 9th-grade photosynthesis passage. "Chlorophyll" became <span class="cap">chloro fill</span>. "Stomata" became <span class="cap">stoma ta</span>. Result on Question 3: <span class="fail">Fail.</span></p>
+      <p><b>Question 4.</b> We ran the same passage through Google Translate into Spanish. It was understandable, but it used an everyday word instead of the biology term in two places. Result on Question 4: <span class="fail">Fail</span> (subject terms not kept).</p>
+      <div class="gt-slot"><b>Google Translate output:</b> [PASTE REAL GOOGLE TRANSLATE OUTPUT]</div>
+      <div class="team-note">Team: Paste the passage from script-and-qa.md into translate.google.com (English → Spanish), copy the result here, and highlight the two biology terms it changed. If the full output doesn't fit, paste only the two sentences with the changed terms.</div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>The Heat · TLPL 267 · University of Maryland · Fall 2026</span>
+    <em>This checklist doesn't make a tool accessible. It tells you whether it is, before students pay the price.</em>
+  </footer>
+</article>
+
+<!-- ================= BACK: SPANISH (needs fluent review) ================= -->
+<article class="sheet" id="es" lang="es" data-needs-review="es" aria-labelledby="t-es">
+  <header class="head">
+    <div>
+      <h1 id="t-es">La Revisión de Acceso <span class="sub">10 preguntas antes de que tu escuela adopte una herramienta de aprendizaje con IA</span></h1>
+      <p class="aud">Para docentes, familias, estudiantes y miembros de la junta escolar.</p>
+    </div>
+    <div class="brandmark"><b>The Heat</b>TLPL 267 · UMD</div>
+  </header>
+  <p class="howto">Prueba la herramienta con <b>material real de clase</b>, no con la demostración del proveedor. Marca cada pregunta. Cada "No" o "No estoy seguro/a" va a la lista de arreglos para el proveedor.</p>
+
+  <div class="qhead" aria-hidden="true"><span></span><span></span><span>Sí</span><span>No</span><span>No estoy seguro/a</span></div>
+  <ol class="qs">
+    <li class="q"><span class="num" aria-hidden="true">1</span><p class="qt" id="es1-t"><span class="visually-hidden">Pregunta 1. </span><span class="qq">¿Puede un estudiante que usa un <b>lector de pantalla</b> completar una tarea entera?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Activa VoiceOver (Cmd+F5 en Mac) o NVDA (Windows). Intenta responder una pregunta sin mirar la pantalla.</span></p><div class="cells" role="radiogroup" aria-labelledby="es1-t"><label class="cell"><input type="radio" name="es1" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es1" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es1" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">2</span><p class="qt" id="es2-t"><span class="visually-hidden">Pregunta 2. </span><span class="qq">¿Funciona <b>solo con el teclado</b>, sin ratón?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Guarda el ratón. Usa Tab, Mayús+Tab, Intro y las flechas para terminar una pregunta. ¿Siempre puedes ver dónde estás?</span></p><div class="cells" role="radiogroup" aria-labelledby="es2-t"><label class="cell"><input type="radio" name="es2" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es2" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es2" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">3</span><p class="qt" id="es3-t"><span class="visually-hidden">Pregunta 3. </span><span class="qq">¿Los <b>subtítulos son correctos con el vocabulario de la materia</b>?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Lee en voz alta un texto real con 3 términos técnicos y mira los subtítulos. ¿Los términos salen bien?</span></p><div class="cells" role="radiogroup" aria-labelledby="es3-t"><label class="cell"><input type="radio" name="es3" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es3" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es3" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">4</span><p class="qt" id="es4-t"><span class="visually-hidden">Pregunta 4. </span><span class="qq">¿Funciona en los <b>idiomas que más se hablan en casa</b> en nuestra escuela, y la traducción mantiene correctos los <b>términos de la materia</b>?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Cambia a un idioma del hogar. Pide a una persona que lo hable con fluidez que revise 3 términos de la materia.</span></p><div class="cells" role="radiogroup" aria-labelledby="es4-t"><label class="cell"><input type="radio" name="es4" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es4" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es4" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">5</span><p class="qt" id="es5-t"><span class="visually-hidden">Pregunta 5. </span><span class="qq">¿Pueden los estudiantes <b>escuchar</b> (lectura en voz alta) además de leer?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Busca la lectura en voz alta. ¿Lee la pregunta y las opciones de respuesta, en más de un idioma?</span></p><div class="cells" role="radiogroup" aria-labelledby="es5-t"><label class="cell"><input type="radio" name="es5" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es5" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es5" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">6</span><p class="qt" id="es6-t"><span class="visually-hidden">Pregunta 6. </span><span class="qq">¿Pueden los estudiantes <b>demostrar lo que saben de más de una manera</b> (hablar, escribir, elegir, dibujar o rotular)?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Cuenta las maneras de responder una pregunta. Una sola no basta.</span></p><div class="cells" role="radiogroup" aria-labelledby="es6-t"><label class="cell"><input type="radio" name="es6" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es6" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es6" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">7</span><p class="qt" id="es7-t"><span class="visually-hidden">Pregunta 7. </span><span class="qq">¿Las funciones de accesibilidad están <b>activadas para todos por defecto</b>, sin necesidad de un diagnóstico o un IEP?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Entra como un estudiante cualquiera. ¿Los subtítulos y la lectura en voz alta ya están activados, o hay que pedirlos?</span></p><div class="cells" role="radiogroup" aria-labelledby="es7-t"><label class="cell"><input type="radio" name="es7" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es7" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es7" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">8</span><p class="qt" id="es8-t"><span class="visually-hidden">Pregunta 8. </span><span class="qq"><b>¿Qué datos de los estudiantes recopila</b>, adónde van y <b>quién puede ver las adaptaciones de un estudiante</b>? ¿Puede un estudiante mantener su configuración en privado?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Busca en la política de privacidad las palabras "discapacidad", "adaptaciones" y "terceros". Pregunta quién puede ver la configuración de un estudiante.</span></p><div class="cells" role="radiogroup" aria-labelledby="es8-t"><label class="cell"><input type="radio" name="es8" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es8" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es8" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">9</span><p class="qt" id="es9-t"><span class="visually-hidden">Pregunta 9. </span><span class="qq">¿Hay una <b>revisión humana</b> donde la precisión importa (vocabulario de la materia, adaptaciones del IEP)?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Pregunta quién revisa las traducciones y los subtítulos de la IA antes de que los vean los estudiantes, y quién se asegura de que se cumplan las adaptaciones del IEP.</span></p><div class="cells" role="radiogroup" aria-labelledby="es9-t"><label class="cell"><input type="radio" name="es9" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es9" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es9" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+    <li class="q"><span class="num" aria-hidden="true">10</span><p class="qt" id="es10-t"><span class="visually-hidden">Pregunta 10. </span><span class="qq"><b>Si no pasa:</b> ¿cuál es la alternativa humana para los estudiantes, y cuál es nuestra lista concreta de arreglos para el proveedor?</span> <span class="hint"><b>Cómo comprobarlo en 2 minutos:</b> Convierte cada "No" en un arreglo para el proveedor. Nombra a la persona que apoyará a los estudiantes hasta que se arregle.</span></p><div class="cells" role="radiogroup" aria-labelledby="es10-t"><label class="cell"><input type="radio" name="es10" value="yes"><span class="visually-hidden">Sí</span></label><label class="cell"><input type="radio" name="es10" value="no"><span class="visually-hidden">No</span></label><label class="cell"><input type="radio" name="es10" value="unsure"><span class="visually-hidden">No estoy seguro/a</span></label></div></li>
+  </ol>
+
+  <div class="boxes">
+    <section class="box" aria-labelledby="who-es">
+      <h2 id="who-es">¿Quién debe hacer esta revisión?</h2>
+      <p>Estudiantes que usan adaptaciones o que están aprendiendo inglés, <b>con pago o créditos</b> por su tiempo, junto con maestros de recursos y de ESOL.</p>
+      <p>Que sea corta: una clase, una tarea real. <b>Financiada por el distrito o el proveedor</b>, no con el tiempo libre de los docentes.</p>
+    </section>
+    <section class="box" aria-labelledby="vendor-es">
+      <h2 id="vendor-es">Preguntas para el proveedor</h2>
+      <ul>
+        <li>¿Han probado esto con lectores de pantalla (VoiceOver, NVDA, JAWS) en tareas reales? ¿Podemos ver los resultados?</li>
+        <li>¿Qué tan precisos son sus subtítulos y traducciones con el vocabulario de la materia? ¿Cómo puede un docente corregir un término?</li>
+        <li>¿Qué idiomas tienen apoyo completo, incluida la interfaz, la lectura en voz alta y las respuestas?</li>
+        <li>¿Quién puede ver la configuración de adaptaciones de un estudiante? ¿Comparten esos datos o los usan para entrenar IA?</li>
+        <li>Si les enviamos una lista de arreglos, ¿cuándo se arreglará y qué pasa con los estudiantes mientras tanto?</li>
+      </ul>
+    </section>
+    <section class="box example" aria-labelledby="ex-es">
+      <h2 id="ex-es">Ejemplo real: lo probamos</h2>
+      <p><b>Pregunta 3.</b> Probamos los subtítulos automáticos de YouTube con un texto de fotosíntesis de 9.º grado. "Chlorophyll" (clorofila) salió como <span class="cap" lang="en">chloro fill</span>. "Stomata" (estomas) salió como <span class="cap" lang="en">stoma ta</span>. Resultado en la pregunta 3: <span class="fail">No pasa.</span></p>
+      <p><b>Pregunta 4.</b> Pasamos el mismo texto por Google Translate al español. Se entendía, pero en dos lugares usó una palabra común en vez del término de biología. Resultado en la pregunta 4: <span class="fail">No pasa</span> (no mantuvo los términos de la materia).</p>
+      <div class="gt-slot"><b>Resultado de Google Translate:</b> [PASTE REAL GOOGLE TRANSLATE OUTPUT]</div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>The Heat · TLPL 267 · University of Maryland · Otoño de 2026</span>
+    <em>Esta lista no hace accesible una herramienta. Te dice si lo es, antes de que los estudiantes paguen el precio.</em>
+  </footer>
+</article>
+</main>
+
+<script>
+(function(){
+  var large = new URLSearchParams(location.search).get('large')==='1';
+  if(large){
+    document.body.classList.add('large');
+    document.title = 'The Access Check · Large print';
+    var a=document.getElementById('lp-link'); a.textContent='Standard version'; a.href='checklist.html';
+  }
+})();
+</script>
+</body>
+</html>
