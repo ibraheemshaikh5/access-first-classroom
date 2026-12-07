@@ -1,6 +1,6 @@
 # Final presentation script · The Heat · Access-First Classroom
 
-- **Slides:** https://ibraheemshaikh5.github.io/access-first-classroom/slides.html (arrow keys to move, **S** for notes and timer, **B** for backup slides)
+- **Slides:** https://ibraheemshaikh5.github.io/access-first-classroom/slides.html (arrow keys to move, **S** for notes and timer)
 - **Platform (live demo):** https://ibraheemshaikh5.github.io/access-first-classroom/
 - **Checklist:** https://ibraheemshaikh5.github.io/access-first-classroom/checklist.html
 
@@ -100,7 +100,7 @@ Before the talk: prototype open in Chrome at `index.html`, on the welcome screen
 10. *(Speaker 4: "That's Daniel's default tool...")* Click **Hear the access-first version**. Let it play through the question and two answer choices, then press **Esc**.
 11. *(Speaker 4 holds up the checklist.)* Switch the projector back to slides.
 
-If anything breaks: in the slide deck press **B** to jump to the backup slides, and Speaker 4 says: "The laptop's being stubborn, so here's a picture of the same screen."
+If anything breaks: open the live site (ibraheemshaikh5.github.io/access-first-classroom) on a second laptop or phone and keep going. If nothing works, Speaker 4 says: "The laptop's being stubborn, so let us describe it," and narrates the same screens out loud.
 
 ---
 
@@ -192,9 +192,11 @@ Come try it at our table, leave a sticky note, and take a checklist home. Thank 
 
 ### If the demo breaks
 
-The slide deck has four backup slides (B1–B4) after the main deck. Press **B** to jump there. Say: **"The laptop's being stubborn, so here's a picture of the same screen."** Then read the same narration and describe each picture out loud:
+There are no backup slides. Instead:
 
-- **B1 (default tool):** "A purple app called Nimbus Reader. The caption says 'a green pigment called chloro fill.' Small gray English text, and one box to type your answer."
-- **B2 (access profile):** "Six switches, all on, for every student. 'Who can see your profile?' is set to 'Only me.'"
-- **B3 (access-first):** "The same sentence in English and Spanish, clorofila highlighted. The caption now says chlorophyll, with a teacher-check badge."
-- **B4 (Daniel):** "Close your eyes. Default tool: button, button, button, then nothing. Ours: Question 1, what does chlorophyll do in a leaf, and the answer choices."
+1. **Second device:** have the live site open on a second laptop or a phone before the talk: https://ibraheemshaikh5.github.io/access-first-classroom/ Pick up the click path where it broke.
+2. **No device works:** Speaker 4 says **"The laptop's being stubborn, so let us describe it,"** then reads the same narration and describes each screen out loud:
+   - **Default tool:** "A purple app called Nimbus Reader. The caption says 'a green pigment called chloro fill.' Small gray English text, and one box to type your answer."
+   - **Access profile:** "Six switches, all on, for every student. 'Who can see your profile?' is set to 'Only me.'"
+   - **Access-first:** "The same sentence in English and Spanish, clorofila highlighted. The caption now says chlorophyll, with a teacher-check badge."
+   - **Daniel:** "Close your eyes. Default tool: button, button, button, then nothing. Ours: Question 1, what does chlorophyll do in a leaf, and the answer choices."

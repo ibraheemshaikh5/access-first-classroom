@@ -5,8 +5,8 @@
 
   KEYS:  → / Space / PageDown  next      ← / PageUp  previous
          Home / End  first / last        S  speaker-notes view (with timer)
-         F  full screen                  B  jump to backup ("if the demo breaks") slides
-  Slides 1–12 are the talk. Slides B1–B4 are static backups of the prototype.
+         F  full screen
+  Slides 1–12 are the talk.
   The speaker notes ARE the script (the full version is in script-and-qa.md).
   Runs offline. No external fonts or scripts.
 -->
@@ -363,76 +363,6 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
   </aside>
 </section>
 
-<!-- ============ BACKUP SLIDES: IF THE DEMO BREAKS ============ -->
-<section class="slide" data-title="Backup 1: How it works today" data-backup>
-  <p class="kicker">Backup · Maria, how it works today</p>
-  <div class="mock" role="img" aria-label="Mockup of the default tool: a purple header reading Nimbus Reader AI, a lesson video whose caption says 'a green pigment called chloro fill' with the error highlighted, a dense block of small gray English text, and a banner reading 'Adopted district-wide. Accessibility review: none.'">
-    <div class="mock-top">◆ Nimbus Reader AI &nbsp; ✨ AI-powered learning</div>
-    <div class="mock-body">
-      <div class="mock-video"><span class="capbar">…a green pigment called <mark>chloro fill</mark>.</span></div>
-      <div><p class="mock-text">Plants make their own food through a process called photosynthesis. Inside the cells of a leaf are small structures called chloroplasts. Each chloroplast contains a green pigment called chlorophyll. Chlorophyll absorbs energy from sunlight. The leaf also takes in carbon dioxide from the air through tiny openings called stomata…</p><p style="font-size:24px;font-weight:800;color:#2E2A4F">What does chlorophyll do in a leaf?</p><p style="font-size:18px;color:#9A9A9A">Explain your answer in a complete sentence (English).</p></div>
-    </div>
-    <div class="mock-banner">Adopted district-wide. <b>Accessibility review: none.</b></div>
-  </div>
-  <div class="foot"><span>If the demo breaks</span><span>B1</span></div>
-  <aside class="notes"><p><span class="cue">[SAY]</span> "The laptop's being stubborn, so here's a picture of the same screen." Then read the Speaker 4 demo lines for the default screen and describe the caption: "a green pigment called chloro fill."</p></aside>
-</section>
-
-<section class="slide" data-title="Backup 2: Access profile" data-backup>
-  <p class="kicker">Backup · Maria's access profile</p>
-  <h2 class="mid" style="font-size:48px">Your access profile. You control this.</h2>
-  <p style="font-size:28px;font-weight:800;color:var(--ok)">✓ On for every student. No diagnosis or IEP required.</p>
-  <div class="grid2" role="img" aria-label="Six switches, all turned on: Spanish alongside English, Read aloud, Accurate captions, Simplified layout and larger text, Screen-reader mode, Multiple ways to answer. Below them, 'Who can see your profile?' is set to 'Only me.'">
-    <div class="toggle-row">Spanish alongside English <span class="sw"></span></div>
-    <div class="toggle-row">Read aloud <span class="sw"></span></div>
-    <div class="toggle-row">Accurate captions <span class="sw"></span></div>
-    <div class="toggle-row">Simplified layout, larger text <span class="sw"></span></div>
-    <div class="toggle-row">Screen-reader mode <span class="sw"></span></div>
-    <div class="toggle-row">Multiple ways to answer <span class="sw"></span></div>
-  </div>
-  <p style="font-size:30px;margin-top:22px"><b>Who can see your profile?</b> ◉ Only me (default) &nbsp; ○ My teachers</p>
-  <div class="foot"><span>If the demo breaks</span><span>B2</span></div>
-  <aside class="notes"><p><span class="cue">[SAY]</span> "Here's the access profile." Point out: everything is on by default for every student, and "Who can see your profile?" is set to "Only me."</p></aside>
-</section>
-
-<section class="slide" data-title="Backup 3: Access-first version" data-backup>
-  <p class="kicker">Backup · Same question, access-first</p>
-  <div class="two" role="img" aria-label="Mockup of the access-first version: the passage in English and Spanish side by side with science terms highlighted, a caption bar reading 'a green pigment called chlorophyll' with a badge 'Vocabulary checked by a teacher', and four ways to answer: choose, type, speak, label the leaf.">
-    <div class="card">
-      <p style="font-size:26px"><b>English:</b> Each chloroplast contains a green pigment called <mark>chlorophyll</mark>.</p>
-      <p style="font-size:26px" class="es" lang="es" data-needs-review="es"><b>Español:</b> Cada cloroplasto contiene un pigmento verde llamado <mark>clorofila</mark>.</p>
-      <span class="capbar" style="font-size:30px">…a green pigment called chlorophyll.</span>
-      <p style="font-size:24px;color:var(--ok);font-weight:800;margin-top:12px">✓ Vocabulary checked by a teacher</p>
-    </div>
-    <div class="card">
-      <p style="font-size:34px;font-weight:800">What does chlorophyll do in a leaf?</p>
-      <p style="font-size:28px" class="es" lang="es" data-needs-review="es">¿Qué hace la clorofila en una hoja?</p>
-      <p style="font-size:26px">Choose · Type (EN/ES) · Speak · Label the leaf</p>
-      <p style="font-size:26px">▶ Read aloud: English or Español</p>
-    </div>
-  </div>
-  <div class="foot"><span>If the demo breaks</span><span>B3</span></div>
-  <aside class="notes"><p><span class="cue">[SAY]</span> "Same question, same student." Read the English and Spanish lines aloud, point to the corrected caption and the teacher-check badge, then name the four ways to answer.</p></aside>
-</section>
-
-<section class="slide dark" data-title="Backup 4: Daniel" data-backup>
-  <p class="kicker">Backup · What Daniel hears</p>
-  <div class="two" role="img" aria-label="Two transcripts of what a screen reader announces. Default tool: 'button, button, button,' then silence because the question is a picture. Access-first: 'Heading level 2: Question 1. What does chlorophyll do in a leaf? Radio button, B. It absorbs energy from sunlight, 2 of 4.'">
-    <div>
-      <h3 style="font-size:36px">Default tool</h3>
-      <div class="srline">"button"</div><div class="srline">"button"</div><div class="srline">"button"</div>
-      <div class="srline sil">[silence: the question is a picture]</div>
-    </div>
-    <div>
-      <h3 style="font-size:36px">Access-first</h3>
-      <div class="srline">"Heading level 2: Question 1."</div>
-      <div class="srline">"What does chlorophyll do in a leaf?"</div>
-      <div class="srline">"Radio button: B. It absorbs energy from sunlight. 2 of 4."</div>
-    </div>
-  </div>
-  <div class="foot"><span>If the demo breaks</span><span>B4</span></div>
-  <aside class="notes"><p><span class="cue">[SAY]</span> "Close your eyes. In the default tool, Daniel hears: button, button, button, and then nothing." Pause. "In ours, he hears: Question 1. What does chlorophyll do in a leaf? And the answer choices."</p></aside>
-</section>
 
 </main>
 </div>
@@ -454,7 +384,7 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
   slides.forEach(function(s,i){
     s.setAttribute('role','group');
     s.setAttribute('aria-roledescription','slide');
-    s.setAttribute('aria-label',(s.hasAttribute('data-backup')?'Backup slide':'Slide '+(i+1))+': '+s.getAttribute('data-title'));
+    s.setAttribute('aria-label','Slide '+(i+1)+': '+s.getAttribute('data-title'));
   });
   function fit(){
     var r=vp.getBoundingClientRect();
@@ -487,7 +417,6 @@ body.notes-mode #notes-panel{display:flex;flex-direction:column;position:absolut
     else if(k==='Home'){go(0);} else if(k==='End'){go(N-1);}
     else if(k==='s'||k==='S'){document.body.classList.toggle('notes-mode');setTimeout(fit,0);}
     else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
-    else if(k==='b'||k==='B'){ var b=slides.findIndex(function(s){return s.hasAttribute('data-backup');}); if(b>=0) go(b); }
   });
   document.addEventListener('click',function(e){ if(e.target.closest('#notes-panel')) return; if(e.clientX>innerWidth*0.66) go(cur+1); else if(e.clientX<innerWidth*0.2) go(cur-1); });
   window.addEventListener('resize',fit);
